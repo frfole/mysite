@@ -1,0 +1,23 @@
+---
+import {getCollection, render} from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+    const notes = await getCollection('notes');
+	return notes.map(note => ({
+        params: {
+            name: note.id,
+        },
+        props: {note}
+    }));
+}
+
+const {note} = Astro.props;
+const { Content } = await render(note);
+---
+
+<MainLayout>
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Notes" href={new URL('feed/notes.xml', Astro.site)}/>
+    <h1>{note.data.title}</h1>
+    <Content/>
+</MainLayout>

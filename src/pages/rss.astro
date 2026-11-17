@@ -1,0 +1,32 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+type Feed = {
+    name: string
+    link: URL
+}
+
+const feeds: Feed[] = [
+    {
+        name: 'Blog',
+        link: new URL('feed.xml', Astro.site)
+    },
+    {
+        name: 'Notes',
+        link: new URL('feed/notes.xml', Astro.site)
+    },
+    {
+        name: 'Ideas',
+        link: new URL('feed/ideas.xml', Astro.site)
+    }
+]
+
+---
+<MainLayout>
+    <h1>RSS Feeds</h1>
+    <ul>
+        {feeds.map(feed => (
+            <li>{feed.name} <a href={feed.link}>{feed.link}</a></li>
+        ))}
+    </ul>
+</MainLayout>

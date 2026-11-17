@@ -67,6 +67,7 @@ const {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <Head title={title}/>
+    <slot name="head"/>
 </head>
 <body>
     <div>
@@ -88,6 +89,7 @@ const {
                 <nav>
                     <div><a href="https://matrix.to/#/@frfole:matrix.org">Matrix</a></div>
                     <div><a href="https://github.com/frfole">GitHub</a></div>
+                    <div><a href="/rss">RSS feeds</a></div>
                 </nav>
             </footer>
         </div>

@@ -1,0 +1,23 @@
+---
+import {getCollection, render} from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+    const blogEntries = await getCollection('blogEntries');
+	return blogEntries.map(blogEntry => ({
+        params: {
+            name: blogEntry.id,
+        },
+        props: {blogEntry}
+    }));
+}
+
+const {blogEntry} = Astro.props;
+const { Content } = await render(blogEntry);
+---
+
+<MainLayout>
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Štěpán Fröde's blog" href={new URL('feed.xml', Astro.site)}/>
+    <h1>{blogEntry.data.title}</h1>
+    <Content/>
+</MainLayout>

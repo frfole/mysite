@@ -17,6 +17,7 @@ const { Content } = await render(idea);
 ---
 
 <MainLayout>
+    <link slot="head" rel="alternate" type="application/rss+xml" title="Ideas" href={new URL('feed/ideas.xml', Astro.site)}/>
     <h1>{idea.data.title}</h1>
     <Content/>
 </MainLayout>
