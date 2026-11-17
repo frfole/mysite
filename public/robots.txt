@@ -1,3 +1,0 @@
-User-Agent: *
-Allow: /
-# TODO: add link to sitemap

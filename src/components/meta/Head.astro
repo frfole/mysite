@@ -6,3 +6,5 @@ export interface Props {
 const { title = "frodes" } = Astro.props;
 ---
 <title>{title}</title>
+<link rel="sitemap" href="/sitemap-index.xml"/>
+<slot name="head"/>
