@@ -1,7 +1,12 @@
 # TODOs
 
-- [ ] RSS feeds
-  - [ ] blog
-  - [ ] notes
-  - [ ] ideas
-- [ ] sitemap
+## Udělat
+
+## Hotovo
+
+- [x] README
+- [x] RSS feeds
+  - [x] blog
+  - [x] notes
+  - [x] ideas
+- [x] sitemap
