@@ -1,0 +1,12 @@
+# NPM files
+dist/
+node_modules/
+
+# Astro files
+.astro/
+
+# ENV variables
+.env
+
+# IDE stuff
+.idea

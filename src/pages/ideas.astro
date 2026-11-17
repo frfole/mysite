@@ -1,0 +1,20 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+
+const ideas = await getCollection('ideas');
+---
+
+<MainLayout titleSuffix="Ideas">
+<main>
+    <h1>Ideas</h1>
+    <p>
+        Random ideas for interesting projects, that I do not have time for or I did not got to them. Feel free to complete any of them and share the output with me.
+    </p>
+    <ul>
+        {ideas.map(idea => (
+            <li><a href={'/idea/' + idea.id}>{idea.data.title} {}</a></li>
+        ))}
+    </ul>
+</main>
+</MainLayout>

@@ -1,0 +1,20 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+
+const notes = await getCollection('notes');
+---
+
+<MainLayout titleSuffix="Notes">
+    <main>
+        <h1>Notes</h1>
+        <p>
+            Random notes that are not worth blog post.
+        </p>
+        <ul>
+            {notes.map(note => (
+                <li><a href={'/note/' + note.id}>{note.data.title} {}</a></li>
+            ))}
+        </ul>
+    </main>
+</MainLayout>

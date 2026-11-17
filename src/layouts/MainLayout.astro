@@ -1,0 +1,96 @@
+---
+import Head from "@/components/meta/Head.astro";
+
+export interface Props {
+    title?: string
+    titleSuffix?: string
+    contentWidth?: string
+}
+
+const {
+    title = Astro.props.titleSuffix ? `Štěpán Fröde - ${Astro.props.titleSuffix}` : 'Štěpán Fröde',
+    contentWidth = '50em'
+} = Astro.props;
+---
+<style define:vars={{contentWidth}}>
+    body {
+        margin: 0;
+
+        & > div {
+            margin: 0 auto;
+            max-width: var(--contentWidth);
+        }
+    }
+
+    .header {
+        @media print {
+            display: none;
+        }
+        & header {
+            & nav {
+                border: 1px solid black;
+                display: flex;
+                & > div {
+                    border-right: 1px solid black;
+                    padding: 10px;
+                    color: black;
+                    & a {
+                        color: inherit;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+
+    .content {
+    }
+
+    .footer {
+        background-color: #eeeeee;
+        padding: 8px;
+        @media print {
+            display: none;
+        }
+        & footer {
+            & nav {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+        }
+    }
+</style>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <Head title={title}/>
+</head>
+<body>
+    <div>
+        <div class="header">
+            <header>
+                <nav>
+                    <div><a href="/">Home</a></div>
+                    <div><a href="/blog">Blog</a></div>
+                    <div><a href="/notes">Notes</a></div>
+                    <div><a href="/ideas">Ideas</a></div>
+                </nav>
+            </header>
+        </div>
+        <div class="content">
+            <slot/>
+        </div>
+        <div class="footer">
+            <footer>
+                <nav>
+                    <div><a href="https://matrix.to/#/@frfole:matrix.org">Matrix</a></div>
+                    <div><a href="https://github.com/frfole">GitHub</a></div>
+                </nav>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

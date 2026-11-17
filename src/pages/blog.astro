@@ -1,0 +1,17 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+
+const blogEntries = await getCollection('blogEntries');
+---
+
+<MainLayout titleSuffix="Blog">
+    <main>
+        <h1>Blog</h1>
+        <ul>
+            {blogEntries.map(blogEntry => (
+                <li><a href={'/blog-entries/' + blogEntry.id}>{blogEntry.data.title} {}</a></li>
+            ))}
+        </ul>
+    </main>
+</MainLayout>

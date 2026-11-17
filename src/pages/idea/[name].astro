@@ -1,0 +1,22 @@
+---
+import {getCollection, render} from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+    const ideas = await getCollection('ideas');
+	return ideas.map(idea => ({
+        params: {
+            name: idea.id,
+        },
+        props: {idea}
+    }));
+}
+
+const {idea} = Astro.props;
+const { Content } = await render(idea);
+---
+
+<MainLayout>
+    <h1>{idea.data.title}</h1>
+    <Content/>
+</MainLayout>
