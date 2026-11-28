@@ -1,41 +1,60 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getCollection } from "astro:content";
-import {BookStatus, getBookStatus} from "@/dto/collections/reading.ts";
+import {BookLogEntryType, BookStatus, getBookStatus} from "@/dto/collections/reading.ts";
 import Book from "@/components/reading/Book.astro";
 
 const books = (await getCollection('readingBooks'))
     .sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf());
 ---
+<style>
+    .list {
+        padding: 0;
+        list-style: none;
+        & li + li {
+            margin-top: 10px;
+        }
+    }
+</style>
 <MainLayout titleSuffix="Library">
     <main>
         <h1>Library</h1>
+
         <h2>Currently reading</h2>
-        <ul>
+        <ul class="list">
             {books.filter(book => getBookStatus(book.data) === BookStatus.READING)
                 .map(book => (
                     <li><Book book={book.data}/></li>
                 ))
             }
         </ul>
+
         <h2>Have read</h2>
-        <ul>
+        <ul class="list">
             {books.filter(book => getBookStatus(book.data) === BookStatus.READ)
+                .sort((a, b) => {
+                    // Sort by last read date
+                    const aDate = a.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? a.data.createdAt;
+                    const bDate = b.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? b.data.createdAt;
+                    return bDate.valueOf() - aDate.valueOf();
+                })
                 .map(book => (
                     <li><Book book={book.data}/></li>
                 ))
             }
         </ul>
+
         <h2>Want to read</h2>
-        <ul>
+        <ul class="list">
             {books.filter(book => getBookStatus(book.data) === BookStatus.NOT_READ)
                 .map(book => (
                     <li><Book book={book.data}/></li>
                 ))
             }
         </ul>
+
         <h2>Began to read, but stopped reading</h2>
-        <ul>
+        <ul class="list">
             {books.filter(book => getBookStatus(book.data) === BookStatus.STOPPED_READING)
                 .map(book => (
                     <li><Book book={book.data}/></li>

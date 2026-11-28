@@ -722,7 +722,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-02-15",
-                "readingTime": 1265
+                "readingTime": 1265,
+                "rating": 0.7
             }
         ]
     },
@@ -1101,7 +1102,8 @@
             {
                 "type": "finishReading",
                 "at": "2025-11-25",
-                "readingTime": 455
+                "readingTime": 455,
+                "rating": 0.9
             }
         ]
     },
@@ -1134,7 +1136,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-02-23",
-                "readingTime": 394
+                "readingTime": 394,
+                "rating": 0.8
             }
         ]
     },
@@ -1156,7 +1159,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-04-12",
-                "readingTime": 406
+                "readingTime": 406,
+                "rating": 0.7
             }
         ]
     },
@@ -1178,7 +1182,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-04-19",
-                "readingTime": 393
+                "readingTime": 393,
+                "rating": 0.7
             }
         ]
     },
@@ -1200,7 +1205,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-09-06",
-                "readingTime": 679
+                "readingTime": 679,
+                "rating": 0.6
             }
         ]
     },
@@ -1222,7 +1228,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-09-17",
-                "readingTime": 679
+                "readingTime": 679,
+                "rating": 0.7
             }
         ]
     },
@@ -1244,7 +1251,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-09-26",
-                "readingTime": 598
+                "readingTime": 598,
+                "rating": 0.8
             }
         ]
     },
@@ -1266,7 +1274,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-10-04",
-                "readingTime": 536
+                "readingTime": 536,
+                "rating": 0.9
             }
         ]
     },
@@ -1293,7 +1302,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-11-08",
-                "readingTime": 449
+                "readingTime": 449,
+                "rating": 0.8
             }
         ]
     },
@@ -1315,7 +1325,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-11-26",
-                "readingTime": 683
+                "readingTime": 683,
+                "rating": 0.8
             }
         ]
     },
@@ -1403,7 +1414,8 @@
             {
                 "type": "finishReading",
                 "at": "2026-10-20",
-                "readingTime": 350
+                "readingTime": 350,
+                "rating": 0.9
             }
         ]
     },

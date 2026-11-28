@@ -16,23 +16,27 @@ export enum BookLogEntryType {
     STOP_READING = 'stopReading'
 }
 
+export const BookLogEntryStartReading = z.object({
+    type: z.literal(BookLogEntryType.START_READING),
+    at: z.coerce.date().optional(),
+    language: z.enum(Language)
+});
+export const BookLogEntryFinishReading = z.object({
+    type: z.literal(BookLogEntryType.FINISH_READING),
+    at: z.coerce.date(),
+    readingTime: z.number().optional(),
+    rating: z.number().min(0).max(1).optional()
+});
+export const BookLogEntryStopReading = z.object({
+    type: z.literal(BookLogEntryType.STOP_READING),
+    at: z.coerce.date(),
+    readingTime: z.number()
+});
+
 export const BookLog = z.discriminatedUnion("type", [
-    z.object({
-        type: z.literal(BookLogEntryType.START_READING),
-        at: z.coerce.date().optional(),
-        language: z.enum(Language).optional()
-    }),
-    z.object({
-        type: z.literal(BookLogEntryType.FINISH_READING),
-        at: z.coerce.date().optional(),
-        readingTime: z.number().optional(),
-        rating: z.number().min(0).max(1).optional()
-    }),
-    z.object({
-        type: z.literal(BookLogEntryType.STOP_READING),
-        at: z.coerce.date(),
-        readingTime: z.number()
-    })
+    BookLogEntryStartReading,
+    BookLogEntryFinishReading,
+    BookLogEntryStopReading
 ]);
 
 export const Book = z.object({

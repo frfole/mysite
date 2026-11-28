@@ -1,10 +1,76 @@
 ---
-import {Book as BookDef} from "@/dto/collections/reading.ts";
+import {Book as BookDef, BookLogEntryFinishReading} from "@/dto/collections/reading.ts";
+import Image from "astro/components/Image.astro";
 import {z} from "astro/zod";
+import {getEntries} from "astro:content";
+import imgNoBookCover from "@/assets/reading/no-book-cover.svg";
 
 export interface Props {
     book: z.infer<typeof BookDef>
 }
 const {book} = Astro.props;
+const authors = await getEntries(book.author);
+const series = await getEntries(book.series);
+const lastRatedFinish = book.log
+    .filter(e => z.validate(BookLogEntryFinishReading, e))
+    .findLast(e => e.rating != null) ?? null;
 ---
-{book.title}
+<style>
+    .card {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+
+        border: 1px solid black;
+        border-radius: 5px;
+        padding: 8px;
+
+        & .cover {
+            height: 5em;
+            aspect-ratio: calc(2/3);
+            & img {
+                height: 100%;
+                width: 100%;
+            }
+        }
+
+        & .mainSection {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        & .secondarySection {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+    }
+
+    .title {
+        font-size: 1.5em;
+    }
+    .authors {
+        font-size: 1.2em;
+    }
+    .rating {
+        text-align: end;
+        font-family: monospace;
+    }
+</style>
+<div class="card">
+    <div class="coverSection">
+        <div class="cover">
+            <Image src={imgNoBookCover} alt="no cover"></Image>
+        </div>
+    </div>
+    <div class="mainSection">
+        <div class="title">{book.title}</div>
+        <div class="authors">{authors.map(author => author.data.name).join(", ")}</div>
+    </div>
+    <div class="secondarySection">
+        <div class="rating">{lastRatedFinish?.rating != null && <>{lastRatedFinish.rating * 10}/10</>}</div>
+        <div class="series">{series.slice(0, 1).map(seriesEntry => seriesEntry.data.name).join(", ")}</div>
+    </div>
+</div>
