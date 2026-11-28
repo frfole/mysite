@@ -1,0 +1,46 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import {BookStatus, getBookStatus} from "@/dto/collections/reading.ts";
+import Book from "@/components/reading/Book.astro";
+
+const books = (await getCollection('readingBooks'))
+    .sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf());
+---
+<MainLayout titleSuffix="Library">
+    <main>
+        <h1>Library</h1>
+        <h2>Currently reading</h2>
+        <ul>
+            {books.filter(book => getBookStatus(book.data) === BookStatus.READING)
+                .map(book => (
+                    <li><Book book={book.data}/></li>
+                ))
+            }
+        </ul>
+        <h2>Have read</h2>
+        <ul>
+            {books.filter(book => getBookStatus(book.data) === BookStatus.READ)
+                .map(book => (
+                    <li><Book book={book.data}/></li>
+                ))
+            }
+        </ul>
+        <h2>Want to read</h2>
+        <ul>
+            {books.filter(book => getBookStatus(book.data) === BookStatus.NOT_READ)
+                .map(book => (
+                    <li><Book book={book.data}/></li>
+                ))
+            }
+        </ul>
+        <h2>Began to read, but stopped reading</h2>
+        <ul>
+            {books.filter(book => getBookStatus(book.data) === BookStatus.STOPPED_READING)
+                .map(book => (
+                    <li><Book book={book.data}/></li>
+                ))
+            }
+        </ul>
+    </main>
+</MainLayout>

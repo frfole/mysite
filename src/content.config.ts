@@ -1,6 +1,7 @@
 import {defineCollection} from "astro:content";
-import {glob} from "astro/loaders";
+import {file, glob} from "astro/loaders";
 import { z } from 'astro/zod';
+import {Author, Book, Series} from "@/dto/collections/reading.ts";
 
 const blogEntries = defineCollection({
     loader: glob({
@@ -62,9 +63,27 @@ const notes = defineCollection({
     })
 });
 
+const readingBooks = defineCollection({
+    loader: file('./src/collections/reading/books.json'),
+    schema: Book
+});
+
+const readingAuthors = defineCollection({
+    loader: file('./src/collections/reading/authors.json'),
+    schema: Author
+});
+
+const readingSeries = defineCollection({
+    loader: file('./src/collections/reading/series.json'),
+    schema: Series
+});
+
 // noinspection JSUnusedGlobalSymbols
 export const collections = {
     blogEntries,
     ideas,
-    notes
+    notes,
+    readingBooks,
+    readingAuthors,
+    readingSeries
 }

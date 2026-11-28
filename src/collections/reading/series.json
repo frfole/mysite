@@ -1,0 +1,30 @@
+{
+    "$schema": "../../../.astro/collections/readingSeries.schema.json",
+    "dan-brown--robert-langdon": {
+        "name": "Robert Langdon"
+    },
+    "dennis-e-taylor--bobiverse": {
+        "name": "Bobiverse"
+    },
+    "isaac-asimov--foundation": {
+        "name": "Foundation"
+    },
+    "james-dashner--the-maze-runner": {
+        "name": "The Maze Runner"
+    },
+    "james-islington--hierarchy": {
+        "name": "Hierarchy"
+    },
+    "james-s-a-corey--the-expanse": {
+        "name": "The Expanse"
+    },
+    "liu-cixin--remembrance-of-earths-past": {
+        "name": "Remembrance of Earth's past"
+    },
+    "margaret-peterson-haddix--out-of-time": {
+        "name": "Out of Time"
+    },
+    "orson-scott-card--enders-game": {
+        "name": "Ender's game"
+    }
+}

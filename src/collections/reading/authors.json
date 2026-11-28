@@ -1,0 +1,135 @@
+{
+    "$schema": "../../../.astro/collections/readingAuthors.schema.json",
+    "aaron-johnston": {
+        "name": "Aaron Johnston"
+    },
+    "aldous-leonard-huxley": {
+        "name": "Aldous L. Huxley"
+    },
+    "alena-mornstajnova": {
+        "name": "Alena Mornštajnová"
+    },
+    "andy-weir": {
+        "name": "Andy Weir"
+    },
+    "blake-crouch": {
+        "name": "Blake Crouch"
+    },
+    "bohumil-hrabal": {
+        "name": "Bohumil Hrabal"
+    },
+    "dan-brown": {
+        "name": "Dan Brown"
+    },
+    "dennis-e-taylor": {
+        "name": "Dennis E. Taylor"
+    },
+    "egon-bondy": {
+        "name": "Egon Bondy"
+    },
+    "ernest-hemingway": {
+        "name": "Ernest Hemingway"
+    },
+    "francois-villon": {
+        "name": "Francois Villon"
+    },
+    "franz-kafka": {
+        "name": "Franz Kafka"
+    },
+    "george-orwell": {
+        "name": "George Orwell"
+    },
+    "guy-de-maupassant": {
+        "name": "Guy de Maupassant"
+    },
+    "isaac-asimov": {
+        "name": "Isaac Asimov"
+    },
+    "james-dashner": {
+        "name": "James Dashner"
+    },
+    "james-islington": {
+        "name": "James Islington"
+    },
+    "james-s-a-corey": {
+        "name": "James S. A. Corey"
+    },
+    "jan-otcenasek": {
+        "name": "Jan Otčenášek"
+    },
+    "john-green": {
+        "name": "John Green"
+    },
+    "john-steinbeck": {
+        "name": "John Steinbeck"
+    },
+    "josef-skvorecky": {
+        "name": "Josef Škvorecký"
+    },
+    "karel-capek": {
+        "name": "Karel Čapek"
+    },
+    "karel-havlicek-borovsky": {
+        "name": "Karel Havlíček Borovský"
+    },
+    "karel-iv": {
+        "name": "Karel IV"
+    },
+    "ladislav-fuks": {
+        "name": "Ladislav Fuks"
+    },
+    "liu-cixin": {
+        "name": "Liu Cixin"
+    },
+    "m-l-wang": {
+        "name": "M. L. Wang"
+    },
+    "margaret-peterson-haddix": {
+        "name": "Margaret P. Haddix"
+    },
+    "michal-viewegh": {
+        "name": "Michal Viewegh"
+    },
+    "nina-spitalnikova": {
+        "name": "Nina Špitálníková"
+    },
+    "orson-scott-card": {
+        "name": "Orson Scott Card"
+    },
+    "pavel-kohout": {
+        "name": "Pavel Kohout"
+    },
+    "pierce-brown": {
+        "name": "Pierce Brown"
+    },
+    "ray-bradbury": {
+        "name": "Ray Bradbury"
+    },
+    "robert-merle": {
+        "name": "Robert Merle"
+    },
+    "samuel-barclay-beckett": {
+        "name": "Samuel Beckett"
+    },
+    "suzanne-collins": {
+        "name": "Suzanne Collins"
+    },
+    "taylor-jenkins-reid": {
+        "name": "Taylor Jenkins Reid"
+    },
+    "timothy-snyder": {
+        "name": "Timothy Snyder"
+    },
+    "victor-marie-hugo": {
+        "name": "Victor Hugo"
+    },
+    "viktor-dyk": {
+        "name": "Viktor Dyk"
+    },
+    "vojtech-pecka": {
+        "name": "Vojtěch Pecka"
+    },
+    "william-golding": {
+        "name": "William Golding"
+    }
+}

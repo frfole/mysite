@@ -1,0 +1,10 @@
+---
+import {Book as BookDef} from "@/dto/collections/reading.ts";
+import {z} from "astro/zod";
+
+export interface Props {
+    book: z.infer<typeof BookDef>
+}
+const {book} = Astro.props;
+---
+{book.title}
