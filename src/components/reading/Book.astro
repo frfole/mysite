@@ -6,11 +6,13 @@ import {getEntries} from "astro:content";
 import imgNoBookCover from "@/assets/reading/no-book-cover.svg";
 import imgAccordionTrigger from "@/assets/common/accordion/base.svg";
 import BookHistory from "@/components/reading/BookHistory.astro";
+import {getLangFromUrl, useTranslations} from "@/i18n/utils.ts";
 
 export interface Props {
     book: z.infer<typeof BookDef>
 }
 
+const t = useTranslations(getLangFromUrl(Astro.url));
 const {book} = Astro.props;
 const authors = await getEntries(book.author);
 const series = await getEntries(book.series);
@@ -102,7 +104,7 @@ const lastRatedFinish = book.log
     <div class="summary">
         <div class="coverSection">
             <div class="cover">
-                <Image src={imgNoBookCover} alt="no cover"></Image>
+                <Image src={imgNoBookCover} alt={t('book.noCover')}></Image>
             </div>
         </div>
         <div class="mainSection">
@@ -115,7 +117,7 @@ const lastRatedFinish = book.log
         </div>
         <div class="actions">
             <button class="actionOpen">
-                <Image src={imgAccordionTrigger} alt="no cover"></Image>
+                <Image src={imgAccordionTrigger} alt="open"></Image>
             </button>
         </div>
     </div>
@@ -123,7 +125,7 @@ const lastRatedFinish = book.log
         <div class="details">
             <hr>
             <div>
-                History
+                {t("book.history")}
                 <BookHistory book={book}/>
             </div>
         </div>
@@ -146,5 +148,5 @@ const lastRatedFinish = book.log
         }
     }
 
-    customElements.define('frodes-reading-book-card', BookCard, {extends: 'div'})
+    customElements.define('frodes-reading-book-card', BookCard, {extends: 'div'});
 </script>

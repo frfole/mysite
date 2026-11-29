@@ -1,10 +1,12 @@
 ---
 import {Book, BookLogEntryType} from "@/dto/collections/reading.ts";
 import {z} from "astro/zod";
+import {getLangFromUrl, tLanguage, useTranslations} from "@/i18n/utils.ts";
 
 export interface Props {
     book: z.infer<typeof Book>
 }
+const t = useTranslations(getLangFromUrl(Astro.url));
 const {book} = Astro.props;
 ---
 <style>
@@ -50,41 +52,41 @@ const {book} = Astro.props;
 </style>
 <div class="log">
     <div class="logEntry">
-        <div class="entryDate">{book.createdAt}</div>
-        <div class="entryCard">Added to library</div>
+        <div class="entryDate">{book.createdAt.toISOString().split("T")[0]}</div>
+        <div class="entryCard">{t("book.history.addedToLibrary")}</div>
     </div>
     {book.log.map(entry => (
         <div class="logEntry">
-            {entry.at != null && <div class="entryDate">{entry.at}</div>}
+            {entry.at != null && <div class="entryDate">{entry.at.toISOString().split("T")[0]}</div>}
             <div class="entryCard">
                 {entry.type === BookLogEntryType.START_READING && <>
-                    Began to read
+                    {t("book.history.beganToRead")}
                     <table class="stats">
                         <tbody>
                         {entry.language != null && <tr>
-                            <td>Language</td>
-                            <td>{entry.language}</td>
+                            <td>{t("book.language")}</td>
+                            <td>{tLanguage(t, entry.language)}</td>
                         </tr>}
                         </tbody>
                     </table>
                 </>}
                 {entry.type === BookLogEntryType.FINISH_READING && <>
-                    Finished reading
+                    {t("book.history.finishedReading")}
                     <table class="stats">
                         <tbody>
                         {entry.rating != null && <tr>
-                            <td>Rating</td>
+                            <td>{t("book.rating")}</td>
                             <td>{entry.rating * 10}/10</td>
                         </tr>}
                         {entry.readingTime != null && <tr>
-                            <td>Time spent reading</td>
-                            <td>{(entry.readingTime / 60).toFixed(1)} hours</td>
+                            <td>{t("book.timeSpentReading")}</td>
+                            <td>{(entry.readingTime / 60).toFixed(1)} {t("time.hours")}</td>
                         </tr>}
                         </tbody>
                     </table>
                 </>}
                 {entry.type === BookLogEntryType.STOP_READING && <>
-                    Stopped reading
+                    {t("book.history.stoppedReading")}
                 </>}
             </div>
         </div>

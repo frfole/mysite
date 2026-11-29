@@ -1,5 +1,6 @@
 ---
 import Head from "@/components/meta/Head.astro";
+import LanguagePicker from "@/components/core/LanguagePicker.astro";
 
 export interface Props {
     title?: string
@@ -27,6 +28,7 @@ const {
             display: none;
         }
         & header {
+            display: flex;
             & nav {
                 border: 1px solid black;
                 display: flex;
@@ -39,6 +41,7 @@ const {
                         text-decoration: none;
                     }
                 }
+                flex-grow: 1;
             }
         }
     }
@@ -79,6 +82,7 @@ const {
                     <div><a href="/notes">Notes</a></div>
                     <div><a href="/ideas">Ideas</a></div>
                 </nav>
+                <LanguagePicker class="languagePicker"/>
             </header>
         </div>
         <div class="content">

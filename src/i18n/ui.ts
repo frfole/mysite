@@ -1,0 +1,43 @@
+import {Language} from "@/dto/core/language.ts";
+
+export const defaultLang = Language.EN;
+
+export const ui = {
+    en: {
+        'book.language': 'Language',
+        'book.history': 'History',
+        'book.history.addedToLibrary': 'Added to library',
+        'book.history.beganToRead': 'Began to read',
+        'book.history.finishedReading': 'Finished reading',
+        'book.history.stoppedReading': 'Stopped reading',
+        'book.noCover': 'no cover',
+        'book.rating': 'Rating',
+        'book.timeSpentReading': 'Time spent reading',
+        'language.en': 'English',
+        'language.cs': 'Czech',
+        'reading.beganToReadButStopped': 'Began ot read, but stopped reading',
+        'reading.currentlyReading': 'Currently reading',
+        'reading.haveRead': 'Have read',
+        'reading.wantToRead': 'Want to read',
+        'time.hours': 'hours',
+    },
+    cs: {
+        'book.language': 'Jazyk',
+        'book.history': 'Historie',
+        'book.history.addedToLibrary': 'Přidáno do knihovny',
+        'book.history.beganToRead': 'Začal jsem číst',
+        'book.history.finishedReading': 'Dočetl jsem',
+        'book.history.stoppedReading': 'Přestal jsem číst',
+        'book.noCover': 'bez obálky',
+        'book.rating': 'Hodnocení',
+        'book.timeSpentReading': 'Doba čtení',
+        'language.en': 'angličtina',
+        'language.cs': 'čeština',
+        'reading.beganToReadButStopped': 'Začal jsem číst, ale nedočetl',
+        'reading.currentlyReading': 'Právě čtu',
+        'reading.haveRead': 'Přečetl jsem',
+        'reading.wantToRead': 'Chci přečíst',
+        'time.hours': 'hodin',
+    }
+} as const;
+

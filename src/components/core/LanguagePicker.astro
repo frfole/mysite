@@ -1,0 +1,39 @@
+---
+import {Language} from "@/dto/core/language.ts";
+import {getLangFromUrl, tLanguage, useTranslations} from "@/i18n/utils.ts";
+import {getRelativeLocaleUrl} from "astro:i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const path = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "");
+const t = useTranslations(lang);
+
+const { class: className, ...rest } = Astro.props;
+---
+<select is="frodes-core-language-picker" class={className} {...rest}>
+    {
+        Object.entries(Language).map(([, label]) => (
+            <option value={getRelativeLocaleUrl(label, path)} selected={label === lang ? 'selected' : ''}>
+                {tLanguage(t, label)}
+            </option>
+        ))
+    }
+</select>
+<script>
+    class LanguagePicker extends HTMLSelectElement {
+        readonly #listenerSelect = () => this.#handleSelect();
+
+        connectedCallback() {
+            this.addEventListener('change', this.#listenerSelect);
+        }
+
+        disconnectedCallback() {
+            this.removeEventListener('change', this.#listenerSelect);
+        }
+
+        #handleSelect() {
+            window.location.href = this.selectedOptions.item(0)!.value!;
+        }
+    }
+
+    customElements.define('frodes-core-language-picker', LanguagePicker, {extends: 'select'});
+</script>

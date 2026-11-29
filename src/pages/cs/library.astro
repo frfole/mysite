@@ -1,0 +1,19 @@
+---
+import ReadingLists from "@/components/reading/ReadingLists.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+---
+<style>
+    .list {
+        padding: 0;
+        list-style: none;
+        & li + li {
+            margin-top: 10px;
+        }
+    }
+</style>
+<MainLayout titleSuffix="Knihovna">
+    <main>
+        <h1>Knihovna</h1>
+        <ReadingLists/>
+    </main>
+</MainLayout>
