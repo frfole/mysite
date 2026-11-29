@@ -1,0 +1,92 @@
+---
+import {Book, BookLogEntryType} from "@/dto/collections/reading.ts";
+import {z} from "astro/zod";
+
+export interface Props {
+    book: z.infer<typeof Book>
+}
+const {book} = Astro.props;
+---
+<style>
+    .log {
+        position: relative;
+        padding-left: 2em;
+        &::after {
+            content: '';
+            position: absolute;
+            background-color: black;
+            width: 0.2em;
+            top: 0;
+            height: 100%;
+            left: 0.5em;
+        }
+        & .logEntry {
+            position: relative;
+
+            &::before {
+                content: '';  position: absolute;
+                top: 0.4em;
+                left: -1.7em;
+                width: 0.6em;
+                height: 0.6em;
+                border-radius: 50%;
+                background: black;
+            }
+
+            & .entryDate {
+                font-size: 0.8em;
+            }
+            & .entryCard {
+                border: 1px solid black;
+                border-radius: 4px;
+                padding: 4px;
+            }
+        }
+    }
+
+    .stats {
+
+    }
+</style>
+<div class="log">
+    <div class="logEntry">
+        <div class="entryDate">{book.createdAt}</div>
+        <div class="entryCard">Added to library</div>
+    </div>
+    {book.log.map(entry => (
+        <div class="logEntry">
+            {entry.at != null && <div class="entryDate">{entry.at}</div>}
+            <div class="entryCard">
+                {entry.type === BookLogEntryType.START_READING && <>
+                    Began to read
+                    <table class="stats">
+                        <tbody>
+                        {entry.language != null && <tr>
+                            <td>Language</td>
+                            <td>{entry.language}</td>
+                        </tr>}
+                        </tbody>
+                    </table>
+                </>}
+                {entry.type === BookLogEntryType.FINISH_READING && <>
+                    Finished reading
+                    <table class="stats">
+                        <tbody>
+                        {entry.rating != null && <tr>
+                            <td>Rating</td>
+                            <td>{entry.rating * 10}/10</td>
+                        </tr>}
+                        {entry.readingTime != null && <tr>
+                            <td>Time spent reading</td>
+                            <td>{(entry.readingTime / 60).toFixed(1)} hours</td>
+                        </tr>}
+                        </tbody>
+                    </table>
+                </>}
+                {entry.type === BookLogEntryType.STOP_READING && <>
+                    Stopped reading
+                </>}
+            </div>
+        </div>
+    ))}
+</div>

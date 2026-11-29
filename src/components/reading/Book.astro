@@ -4,10 +4,13 @@ import Image from "astro/components/Image.astro";
 import {z} from "astro/zod";
 import {getEntries} from "astro:content";
 import imgNoBookCover from "@/assets/reading/no-book-cover.svg";
+import imgAccordionTrigger from "@/assets/common/accordion/base.svg";
+import BookHistory from "@/components/reading/BookHistory.astro";
 
 export interface Props {
     book: z.infer<typeof BookDef>
 }
+
 const {book} = Astro.props;
 const authors = await getEntries(book.author);
 const series = await getEntries(book.series);
@@ -17,13 +20,15 @@ const lastRatedFinish = book.log
 ---
 <style>
     .card {
-        display: flex;
-        flex-direction: row;
-        gap: 8px;
-
         border: 1px solid black;
         border-radius: 5px;
         padding: 8px;
+    }
+
+    .summary {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
 
         & .cover {
             height: 5em;
@@ -48,6 +53,40 @@ const lastRatedFinish = book.log
         }
     }
 
+    .actions {
+        & .actionOpen {
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            & img {
+                width: 20px;
+                height: 20px;
+                rotate: 180deg;
+                transition: rotate 100ms ease-in-out;
+            }
+        }
+    }
+
+    .detailsWrap {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition: grid-template-rows 200ms ease;
+        & .details {
+            overflow: hidden;
+        }
+    }
+
+    .card:not([expanded]) {
+        & .detailsWrap {
+            grid-template-rows: 0fr;
+        }
+    }
+    .card[expanded] {
+        & .actionOpen img:nth-child(1) {
+            rotate: 90deg;
+        }
+    }
+
     .title {
         font-size: 1.5em;
     }
@@ -59,18 +98,53 @@ const lastRatedFinish = book.log
         font-family: monospace;
     }
 </style>
-<div class="card">
-    <div class="coverSection">
-        <div class="cover">
-            <Image src={imgNoBookCover} alt="no cover"></Image>
+<div class="card" is="frodes-reading-book-card">
+    <div class="summary">
+        <div class="coverSection">
+            <div class="cover">
+                <Image src={imgNoBookCover} alt="no cover"></Image>
+            </div>
+        </div>
+        <div class="mainSection">
+            <div class="title">{book.title}</div>
+            <div class="authors">{authors.map(author => author.data.name).join(", ")}</div>
+        </div>
+        <div class="secondarySection">
+            <div class="rating">{lastRatedFinish?.rating != null && <>{lastRatedFinish.rating * 10}/10</>}</div>
+            <div class="series">{series.slice(0, 1).map(seriesEntry => seriesEntry.data.name).join(", ")}</div>
+        </div>
+        <div class="actions">
+            <button class="actionOpen">
+                <Image src={imgAccordionTrigger} alt="no cover"></Image>
+            </button>
         </div>
     </div>
-    <div class="mainSection">
-        <div class="title">{book.title}</div>
-        <div class="authors">{authors.map(author => author.data.name).join(", ")}</div>
-    </div>
-    <div class="secondarySection">
-        <div class="rating">{lastRatedFinish?.rating != null && <>{lastRatedFinish.rating * 10}/10</>}</div>
-        <div class="series">{series.slice(0, 1).map(seriesEntry => seriesEntry.data.name).join(", ")}</div>
+    <div class="detailsWrap">
+        <div class="details">
+            <hr>
+            <div>
+                History
+                <BookHistory book={book}/>
+            </div>
+        </div>
     </div>
 </div>
+<script>
+    class BookCard extends HTMLDivElement {
+        readonly #listenerSummaryClick = () => this.#handleSummaryClick();
+
+        connectedCallback() {
+            this.querySelector('.actionOpen')?.addEventListener('click', this.#listenerSummaryClick);
+        }
+
+        disconnectedCallback() {
+            this.querySelector('.actionOpen')?.removeEventListener('click', this.#listenerSummaryClick);
+        }
+
+        #handleSummaryClick() {
+            this.toggleAttribute('expanded')
+        }
+    }
+
+    customElements.define('frodes-reading-book-card', BookCard, {extends: 'div'})
+</script>
