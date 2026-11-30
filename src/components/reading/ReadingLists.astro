@@ -16,6 +16,12 @@ const books = (await getCollection('readingBooks'))
             margin-top: 10px;
         }
     }
+
+    h2 {
+        position: sticky;
+        top: 0;
+        background: white;
+    }
 </style>
 <h2>{t('reading.currentlyReading')}</h2>
 <ul class="list">

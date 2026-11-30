@@ -12,6 +12,7 @@
   - [x] Přečtené knihy
   - [x] Plánované knihy
   - [x] Lepší popis knih
+  - [x] Sticky heading
   - [ ] Recenze
   - [ ] Tabulkový režim
 

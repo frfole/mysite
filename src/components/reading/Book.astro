@@ -12,10 +12,17 @@ export interface Props {
     book: z.infer<typeof BookDef>
 }
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+// Extract component props
 const {book} = Astro.props;
+
+// Get translations for current language
+const t = useTranslations(getLangFromUrl(Astro.url));
+
+// Get authors of the book
 const authors = await getEntries(book.author);
+// Get series of the book
 const series = await getEntries(book.series);
+// Get last rating of the book
 const lastRatedFinish = book.log
     .filter(e => z.validate(BookLogEntryFinishReading, e))
     .findLast(e => e.rating != null) ?? null;
@@ -109,11 +116,11 @@ const lastRatedFinish = book.log
         </div>
         <div class="mainSection">
             <div class="title">{book.title}</div>
-            <div class="authors">{authors.map(author => author.data.name).join(", ")}</div>
+            <div class="authors">{authors.map(author => author.data.name).join(', ')}</div>
         </div>
         <div class="secondarySection">
             <div class="rating">{lastRatedFinish?.rating != null && <>{lastRatedFinish.rating * 10}/10</>}</div>
-            <div class="series">{series.slice(0, 1).map(seriesEntry => seriesEntry.data.name).join(", ")}</div>
+            <div class="series">{series.slice(0, 1).map(seriesEntry => seriesEntry.data.name).join(', ')}</div>
         </div>
         <div class="actions">
             <button class="actionOpen">
@@ -125,7 +132,7 @@ const lastRatedFinish = book.log
         <div class="details">
             <hr>
             <div>
-                {t("book.history")}
+                {t('book.history')}
                 <BookHistory book={book}/>
             </div>
         </div>
@@ -144,7 +151,7 @@ const lastRatedFinish = book.log
         }
 
         #handleSummaryClick() {
-            this.toggleAttribute('expanded')
+            this.toggleAttribute('expanded');
         }
     }
 

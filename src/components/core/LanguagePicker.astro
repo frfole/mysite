@@ -1,23 +1,31 @@
 ---
 import {Language} from "@/dto/core/language.ts";
-import {splitLocalizedUrl} from "@/i18n/utils.ts";
+import {splitLocalizedUrl, useTranslations} from "@/i18n/utils.ts";
 import {getRelativeLocaleUrl} from "astro:i18n";
 import {languages} from "@/i18n/ui.ts";
 
+// Get current language and unlocalized path name
 const {lang: currentLang, path} = splitLocalizedUrl(Astro.url);
+// Get translations for current language
+const t = useTranslations(currentLang);
 
 const { class: className, ...rest } = Astro.props;
 ---
-<select is="frodes-core-language-picker" class={className} {...rest}>
-    {
-        Object.values(Language).map(lang => (
-            <option value={getRelativeLocaleUrl(lang, path)} selected={currentLang === lang ? 'selected' : ''}>
-                {languages[lang]}
-            </option>
-        ))
-    }
+<select is="frodes-core-language-picker" class={className} {...rest} aria-label={t('language.label')}>
+    {Object.values(Language).map(lang => (
+        // value = URL to go to
+        // selected = if current language is option of the language
+        <option
+            value={getRelativeLocaleUrl(lang, path)}
+            selected={currentLang === lang ? 'selected' : ''}>
+            {languages[lang]}
+        </option>
+    ))}
 </select>
 <script>
+    /**
+     * Extends select element, by going to the selected language version
+     */
     class LanguagePicker extends HTMLSelectElement {
         readonly #listenerSelect = () => this.#handleSelect();
 
@@ -30,7 +38,12 @@ const { class: className, ...rest } = Astro.props;
         }
 
         #handleSelect() {
-            window.location.href = this.selectedOptions.item(0)!.value!;
+            // Get next URL from select option
+            const nextHref = this.selectedOptions.item(0)?.value;
+            // Go to select URL
+            if (nextHref != null) {
+                window.location.href = nextHref;
+            }
         }
     }
 
