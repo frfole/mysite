@@ -2,14 +2,18 @@
 
 ## Udělat
 
-- [ ] Přidat language tag do článků
+- [ ] Výběr jazyka
+  - [x] Povolit pouze existující překlady
+  - [ ] Lepší výběr
+- [x] Přidat language tag do článků
 - [ ] Integrovat change date do RSS feedů
 - [ ] Udělat stránku about me
 - [ ] Knihovna
   - [x] Přečtené knihy
   - [x] Plánované knihy
-  - [ ] Lepší popis knih
+  - [x] Lepší popis knih
   - [ ] Recenze
+  - [ ] Tabulkový režim
 
 ## Hotovo
 

@@ -1,14 +1,18 @@
 ---
 import Head from "@/components/meta/Head.astro";
 import LanguagePicker from "@/components/core/LanguagePicker.astro";
+import type {Language} from "@/dto/core/language.ts";
+import {getLangFromUrl} from "@/i18n/utils.ts";
 
 export interface Props {
+    lang?: Language
     title?: string
     titleSuffix?: string
     contentWidth?: string
 }
 
 const {
+    lang = Astro.props.lang ?? getLangFromUrl(Astro.url),
     title = Astro.props.titleSuffix ? `Štěpán Fröde - ${Astro.props.titleSuffix}` : 'Štěpán Fröde',
     contentWidth = '50em'
 } = Astro.props;
@@ -65,7 +69,7 @@ const {
     }
 </style>
 
-<html>
+<html lang={lang}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -12,6 +12,12 @@ export default defineConfig({
     },
     i18n: {
         locales: ['en', 'cs'],
-        defaultLocale: 'en'
+        defaultLocale: 'en',
+        fallback: {
+            cs: 'en'
+        },
+        routing: {
+            fallbackType: "rewrite"
+        }
     }
 });

@@ -1,19 +1,18 @@
 ---
 import {Language} from "@/dto/core/language.ts";
-import {getLangFromUrl, tLanguage, useTranslations} from "@/i18n/utils.ts";
+import {splitLocalizedUrl} from "@/i18n/utils.ts";
 import {getRelativeLocaleUrl} from "astro:i18n";
+import {languages} from "@/i18n/ui.ts";
 
-const lang = getLangFromUrl(Astro.url);
-const path = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "");
-const t = useTranslations(lang);
+const {lang: currentLang, path} = splitLocalizedUrl(Astro.url);
 
 const { class: className, ...rest } = Astro.props;
 ---
 <select is="frodes-core-language-picker" class={className} {...rest}>
     {
-        Object.entries(Language).map(([, label]) => (
-            <option value={getRelativeLocaleUrl(label, path)} selected={label === lang ? 'selected' : ''}>
-                {tLanguage(t, label)}
+        Object.values(Language).map(lang => (
+            <option value={getRelativeLocaleUrl(lang, path)} selected={currentLang === lang ? 'selected' : ''}>
+                {languages[lang]}
             </option>
         ))
     }

@@ -2,25 +2,32 @@ import {Language} from "@/dto/core/language.ts";
 
 export const defaultLang = Language.EN;
 
-export const ui = {
-    en: {
-        'book.language': 'Language',
-        'book.history': 'History',
-        'book.history.addedToLibrary': 'Added to library',
-        'book.history.beganToRead': 'Began to read',
-        'book.history.finishedReading': 'Finished reading',
-        'book.history.stoppedReading': 'Stopped reading',
-        'book.noCover': 'no cover',
-        'book.rating': 'Rating',
-        'book.timeSpentReading': 'Time spent reading',
-        'language.en': 'English',
-        'language.cs': 'Czech',
-        'reading.beganToReadButStopped': 'Began ot read, but stopped reading',
-        'reading.currentlyReading': 'Currently reading',
-        'reading.haveRead': 'Have read',
-        'reading.wantToRead': 'Want to read',
-        'time.hours': 'hours',
-    },
+export const languages: Record<Language, string> = {
+    [Language.CS]: 'Čeština',
+    [Language.EN]: 'English',
+};
+
+const en = {
+    'book.language': 'Language',
+    'book.history': 'History',
+    'book.history.addedToLibrary': 'Added to library',
+    'book.history.beganToRead': 'Began to read',
+    'book.history.finishedReading': 'Finished reading',
+    'book.history.stoppedReading': 'Stopped reading',
+    'book.noCover': 'no cover',
+    'book.rating': 'Rating',
+    'book.timeSpentReading': 'Time spent reading',
+    'language.en': 'English',
+    'language.cs': 'Czech',
+    'reading.beganToReadButStopped': 'Began ot read, but stopped reading',
+    'reading.currentlyReading': 'Currently reading',
+    'reading.haveRead': 'Have read',
+    'reading.wantToRead': 'Want to read',
+    'time.hours': 'hours',
+};
+
+export const ui: Record<Language, typeof en> = {
+    en: en,
     cs: {
         'book.language': 'Jazyk',
         'book.history': 'Historie',
