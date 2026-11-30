@@ -144,6 +144,8 @@ const lastRatedFinish = book.log
 
         connectedCallback() {
             this.querySelector('.actionOpen')?.addEventListener('click', this.#listenerSummaryClick);
+            this.querySelector('.detailsWrap')?.toggleAttribute('inert', !this.hasAttribute('expanded'));
+            this.querySelector('.detailsWrap')?.setAttribute('aria-hidden', this.hasAttribute('expanded') ? 'false' : 'true');
         }
 
         disconnectedCallback() {
@@ -152,6 +154,8 @@ const lastRatedFinish = book.log
 
         #handleSummaryClick() {
             this.toggleAttribute('expanded');
+            this.querySelector('.detailsWrap')?.toggleAttribute('inert', !this.hasAttribute('expanded'));
+            this.querySelector('.detailsWrap')?.setAttribute('aria-hidden', this.hasAttribute('expanded') ? 'false' : 'true');
         }
     }
 

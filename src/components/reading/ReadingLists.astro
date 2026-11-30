@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import {BookLogEntryType, BookStatus, getBookStatus} from "@/dto/collections/reading.ts";
-import Book from "@/components/reading/Book.astro";
+import BookCard from "@/components/reading/BookCard.astro";
 import {getLangFromUrl, useTranslations} from "@/i18n/utils.ts";
 
 const t = useTranslations(getLangFromUrl(Astro.url));
@@ -27,31 +27,31 @@ const books = (await getCollection('readingBooks'))
 <ul class="list">
     {books.filter(book => getBookStatus(book.data) === BookStatus.READING)
         .map(book => (
-            <li><Book book={book.data}/></li>
+            <li><BookCard book={book.data}/></li>
         ))
     }
 </ul>
 
-<h2>{t('reading.haveRead')}</h2>
+<h2>{t('reading.haveRead')} ({books.filter(book => getBookStatus(book.data) === BookStatus.READ).length})</h2>
 <ul class="list">
     {books.filter(book => getBookStatus(book.data) === BookStatus.READ)
         .sort((a, b) => {
             // Sort by last read date
-                    const aDate = a.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? a.data.createdAt;
+            const aDate = a.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? a.data.createdAt;
             const bDate = b.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? b.data.createdAt;
             return bDate.valueOf() - aDate.valueOf();
         })
         .map(book => (
-            <li><Book book={book.data}/></li>
+            <li><BookCard book={book.data}/></li>
         ))
     }
 </ul>
 
-<h2>{t('reading.wantToRead')}</h2>
+<h2>{t('reading.wantToRead')} ({books.filter(book => getBookStatus(book.data) === BookStatus.NOT_READ).length})</h2>
 <ul class="list">
     {books.filter(book => getBookStatus(book.data) === BookStatus.NOT_READ)
         .map(book => (
-            <li><Book book={book.data}/></li>
+            <li><BookCard book={book.data}/></li>
         ))
     }
 </ul>
@@ -60,7 +60,7 @@ const books = (await getCollection('readingBooks'))
 <ul class="list">
     {books.filter(book => getBookStatus(book.data) === BookStatus.STOPPED_READING)
         .map(book => (
-            <li><Book book={book.data}/></li>
+            <li><BookCard book={book.data}/></li>
         ))
     }
 </ul>

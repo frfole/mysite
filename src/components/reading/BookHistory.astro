@@ -59,7 +59,15 @@ const t = useTranslations(getLangFromUrl(Astro.url));
         <div class="entryDate">{book.createdAt.toISOString().split('T')[0]}</div>
         <div class="entryCard">{t('book.history.addedToLibrary')}</div>
     </div>
-    {book.log.map(entry => (
+    {book.log
+        // Include only supported entries
+        .filter(entry => [
+            BookLogEntryType.START_READING,
+            BookLogEntryType.FINISH_READING,
+            BookLogEntryType.STOP_READING
+        ].includes(entry.type))
+        // Display supported entries
+        .map(entry => (
         <div class="logEntry">
             {entry.at != null && <div class="entryDate">{entry.at.toISOString().split('T')[0]}</div>}
             <div class="entryCard">

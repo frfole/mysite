@@ -1344,6 +1344,18 @@
                 "type": "startReading",
                 "language": "en",
                 "at": "2026-11-26"
+            },
+            {
+                "type": "progress",
+                "at": "2026-11-30",
+                "readingTime": 29,
+                "state": 0.0549
+            },
+            {
+                "type": "progress",
+                "at": "2026-11-30",
+                "readingTime": 107,
+                "state": 0.1633
             }
         ]
     },

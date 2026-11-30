@@ -15,6 +15,8 @@
   - [x] Sticky heading
   - [ ] Recenze
   - [ ] Tabulkový režim
+  - [ ] Udělat skript, který mi z čtečky stáhne data o stavu knížek
+    - [ ] Potřeba vytvořit vztah mezi knihou a čtenou knihou
 
 ## Hotovo
 
