@@ -116,15 +116,36 @@ export enum BookStatus {
     STOPPED_READING = 'stoppedReading'
 }
 
-export function getBookStatus(book: z.infer<typeof Book>): BookStatus {
-    let status = BookStatus.NOT_READ;
+export type CurrentBookStatus = {
+    status: BookStatus
+    progress: {
+        at: Date|null
+        state: number
+    }
+};
+
+export function getBookStatus(book: z.infer<typeof Book>): CurrentBookStatus {
+    const status: CurrentBookStatus = {
+        status: BookStatus.NOT_READ,
+        progress: {
+            at: null,
+            state: 0
+        }
+    };
     for (const logEntry of book.log) {
         if (logEntry.type === BookLogEntryType.START_READING) {
-            status = BookStatus.READING;
+            status.status = BookStatus.READING;
+            status.progress.at = logEntry.at ?? null;
+            status.progress.state = 0;
         } else if (logEntry.type === BookLogEntryType.FINISH_READING) {
-            status = BookStatus.READ;
+            status.status = BookStatus.READ;
+            status.progress.at = logEntry.at;
+            status.progress.state = 1;
         } else if (logEntry.type === BookLogEntryType.STOP_READING) {
-            status = BookStatus.STOPPED_READING;
+            status.status = BookStatus.STOPPED_READING;
+        } else if (logEntry.type === BookLogEntryType.PROGRESS) {
+            status.progress.at = logEntry.at;
+            status.progress.state = logEntry.state;
         }
     }
     return status;

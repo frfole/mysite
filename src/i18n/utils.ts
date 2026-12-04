@@ -26,10 +26,10 @@ export function getLangFromUrl(url: URL) {
     return defaultLang;
 }
 
-export function useTranslations(lang: Language) {
-    const localizedUI: Record<string, string> = ui[lang];
-    return function t(key: keyof (typeof ui)[typeof defaultLang]) {
-        return key in localizedUI ? localizedUI[key] : ui[defaultLang][key];
+export function useTranslations<L extends Language>(lang: L) {
+    const localizedUI: typeof ui[L] = ui[lang];
+    return function t<K extends keyof typeof ui[L]>(key: K): typeof ui[L][K] {
+        return localizedUI[key];
     };
 }
 

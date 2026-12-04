@@ -1,5 +1,5 @@
 ---
-import {Book as BookDef, BookLogEntryFinishReading} from "@/dto/collections/reading.ts";
+import {Book as BookDef, BookLogEntryFinishReading, BookStatus, getBookStatus} from "@/dto/collections/reading.ts";
 import Image from "astro/components/Image.astro";
 import {z} from "astro/zod";
 import {getEntries} from "astro:content";
@@ -26,6 +26,7 @@ const series = await getEntries(book.series);
 const lastRatedFinish = book.log
     .filter(e => z.validate(BookLogEntryFinishReading, e))
     .findLast(e => e.rating != null) ?? null;
+const currentState = getBookStatus(book);
 ---
 <style>
     .card {
@@ -39,12 +40,32 @@ const lastRatedFinish = book.log
         flex-direction: row;
         gap: 8px;
 
-        & .cover {
-            height: 5em;
-            aspect-ratio: calc(2/3);
-            & img {
-                height: 100%;
+        & .coverSection {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            & .cover {
+                --width: 2.75em;
+                width: var(--width);
+                height: calc(1.5 * var(--width));
+
+                & img {
+                    height: 100%;
+                    width: 100%;
+                }
+            }
+
+            & .progress {
+                box-sizing: border-box;
+                height: 5px;
                 width: 100%;
+                border: 1px solid black;
+                border-radius: 4px;
+                & .progressFill {
+                    width: var(--state);
+                    height: 100%;
+                    background: black;
+                }
             }
         }
 
@@ -113,6 +134,7 @@ const lastRatedFinish = book.log
             <div class="cover">
                 <Image src={imgNoBookCover} alt={t('book.noCover')}></Image>
             </div>
+            {currentState.status === BookStatus.READING && <div class="progress" style={`--state: ${currentState.progress.state * 100}%`} title={t('book.progress')(currentState.progress.state, currentState.progress.at)}><div class="progressFill"></div></div>}
         </div>
         <div class="mainSection">
             <div class="title">{book.title}</div>

@@ -1347,15 +1347,39 @@
             },
             {
                 "type": "progress",
-                "at": "2026-11-30",
+                "at": "2026-11-26",
                 "readingTime": 29,
                 "state": 0.0549
             },
             {
                 "type": "progress",
-                "at": "2026-11-30",
+                "at": "2026-11-29",
                 "readingTime": 107,
                 "state": 0.1633
+            },
+            {
+                "type": "progress",
+                "at": "2026-11-30",
+                "readingTime": 168,
+                "state": 0.2543
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-01",
+                "readingTime": 209,
+                "state": 0.3146
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-02",
+                "readingTime": 270,
+                "state": 0.3976
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-03T20:00:00",
+                "readingTime": 394,
+                "state": 0.577
             }
         ]
     },
