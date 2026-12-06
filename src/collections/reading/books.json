@@ -1,6 +1,6 @@
 {
     "$schema": "../../../.astro/collections/readingBooks.schema.json",
-    "karel-iv--vlastni-zivotopis": {
+    "i000000--karel-iv--vlastni-zivotopis": {
         "title": "Vlastní životopis",
         "author": [
             "karel-iv"
@@ -18,7 +18,7 @@
             }
         ]
     },
-    "francois-villon--zavet": {
+    "i000001--francois-villon--zavet": {
         "title": "Závěť",
         "author": [
             "francois-villon"
@@ -36,7 +36,7 @@
             }
         ]
     },
-    "dalimilova-kronika": {
+    "i000002--dalimilova-kronika": {
         "title": "Dalimilova kronika",
         "author": [],
         "createdAt": "2022-11-12",
@@ -52,7 +52,7 @@
             }
         ]
     },
-    "victor-hugo--chram-matky-bozi-v-parizi": {
+    "i000003--victor-hugo--chram-matky-bozi-v-parizi": {
         "title": "Chrám Matky Boží v Paříži",
         "author": [
             "victor-marie-hugo"
@@ -70,7 +70,7 @@
             }
         ]
     },
-    "viktor-dyk--krysar": {
+    "i000004--viktor-dyk--krysar": {
         "title": "Krysař",
         "author": [
             "viktor-dyk"
@@ -88,7 +88,7 @@
             }
         ]
     },
-    "george-orwell--farma-zvirat": {
+    "i000005--george-orwell--farma-zvirat": {
         "title": "Farma zvířat",
         "author": [
             "george-orwell"
@@ -106,7 +106,7 @@
             }
         ]
     },
-    "karel-capek--rur": {
+    "i000006--karel-capek--rur": {
         "title": "R.U.R.",
         "author": [
             "karel-capek"
@@ -124,7 +124,7 @@
             }
         ]
     },
-    "pavel-kohout--katyne": {
+    "i000007--pavel-kohout--katyne": {
         "title": "Katyně",
         "author": [
             "pavel-kohout"
@@ -142,7 +142,7 @@
             }
         ]
     },
-    "ernest-hemingway--the-old-and-the-sea": {
+    "i000008--ernest-hemingway--the-old-and-the-sea": {
         "title": "The Old Man and the Sea",
         "author": [
             "ernest-hemingway"
@@ -161,7 +161,7 @@
             }
         ]
     },
-    "karel-havlicek-borovsky--kral-lavra": {
+    "i000009--karel-havlicek-borovsky--kral-lavra": {
         "title": "Král Lávra",
         "author": [
             "karel-havlicek-borovsky"
@@ -180,7 +180,7 @@
             }
         ]
     },
-    "samuel-barclay-beckett--cekani-na-godota": {
+    "i000010--samuel-barclay-beckett--cekani-na-godota": {
         "title": "Čekání na Godota",
         "author": [
             "samuel-barclay-beckett"
@@ -199,7 +199,7 @@
             }
         ]
     },
-    "john-steinbeck--o-mysich-a-lidech": {
+    "i000011--john-steinbeck--o-mysich-a-lidech": {
         "title": "O myších a lidech",
         "author": [
             "john-steinbeck"
@@ -218,7 +218,7 @@
             }
         ]
     },
-    "ladislav-fuks--spalovac-mrtvol": {
+    "i000012--ladislav-fuks--spalovac-mrtvol": {
         "title": "Spalovač mrtvol",
         "author": [
             "ladislav-fuks"
@@ -237,7 +237,7 @@
             }
         ]
     },
-    "josef-skvorecky--zbabelci": {
+    "i000013--josef-skvorecky--zbabelci": {
         "title": "Zbabělci",
         "author": [
             "josef-skvorecky"
@@ -256,7 +256,7 @@
             }
         ]
     },
-    "bohumil-hrabal--ostre-sledovane-vlaky": {
+    "i000014--bohumil-hrabal--ostre-sledovane-vlaky": {
         "title": "Ostře sledované vlaky",
         "author": [
             "bohumil-hrabal"
@@ -275,7 +275,7 @@
             }
         ]
     },
-    "michal-viewegh--bajecna-leta-pod-psa": {
+    "i000015--michal-viewegh--bajecna-leta-pod-psa": {
         "title": "Báječná léta pod psa",
         "author": [
             "michal-viewegh"
@@ -294,7 +294,7 @@
             }
         ]
     },
-    "franz-kafka--promena": {
+    "i000016--franz-kafka--promena": {
         "title": "Proměna",
         "author": [
             "franz-kafka"
@@ -312,7 +312,7 @@
             }
         ]
     },
-    "jan-otcenasek--romeo-julie-a-tma": {
+    "i000017--jan-otcenasek--romeo-julie-a-tma": {
         "title": "Romeo, Julie a tma",
         "author": [
             "jan-otcenasek"
@@ -331,7 +331,7 @@
             }
         ]
     },
-    "robert-merle--smrt-je-mym-remeslem": {
+    "i000018--robert-merle--smrt-je-mym-remeslem": {
         "title": "Smrt je mým řemeslem",
         "author": [
             "robert-merle"
@@ -350,7 +350,7 @@
             }
         ]
     },
-    "guy-de-maupassant--kulicka": {
+    "i000019--guy-de-maupassant--kulicka": {
         "title": "Kulička",
         "author": [
             "guy-de-maupassant"
@@ -370,7 +370,7 @@
             }
         ]
     },
-    "suzanne-collins--the-ballad-of-songbirds-and-snakes": {
+    "i000020--suzanne-collins--the-ballad-of-songbirds-and-snakes": {
         "title": "The Ballad of Songbirds and Snakes",
         "author": [
             "suzanne-collins"
@@ -389,7 +389,7 @@
             }
         ]
     },
-    "ray-bradbury--fahrenheit-451": {
+    "i000021--ray-bradbury--fahrenheit-451": {
         "title": "Fahrenheit 451",
         "author": [
             "ray-bradbury"
@@ -408,7 +408,7 @@
             }
         ]
     },
-    "aldous-leonard-huxley--brave-new-world": {
+    "i000022--aldous-leonard-huxley--brave-new-world": {
         "title": "Brave New World",
         "author": [
             "aldous-leonard-huxley"
@@ -427,7 +427,7 @@
             }
         ]
     },
-    "george-orwell--1984": {
+    "i000023--george-orwell--1984": {
         "title": "1984",
         "author": [
             "george-orwell"
@@ -446,7 +446,7 @@
             }
         ]
     },
-    "aldous-leonard-huxley--island": {
+    "i000024--aldous-leonard-huxley--island": {
         "title": "Island",
         "author": [
             "aldous-leonard-huxley"
@@ -465,7 +465,7 @@
             }
         ]
     },
-    "margaret-peterson-haddix--running-out-of-time": {
+    "i000025--margaret-peterson-haddix--running-out-of-time": {
         "title": "Running Out of Time",
         "author": [
             "margaret-peterson-haddix"
@@ -484,7 +484,7 @@
             }
         ]
     },
-    "william-golding--lord-of-the-flies": {
+    "i000026--william-golding--lord-of-the-flies": {
         "title": "Lord of the Flies",
         "author": [
             "william-golding"
@@ -503,7 +503,7 @@
             }
         ]
     },
-    "pierce-brown--red-rising": {
+    "i000027--pierce-brown--red-rising": {
         "title": "Red Rising",
         "author": [
             "pierce-brown"
@@ -522,7 +522,7 @@
             }
         ]
     },
-    "pierce-brown--golden-son": {
+    "i000028--pierce-brown--golden-son": {
         "title": "Golden Son",
         "author": [
             "pierce-brown"
@@ -541,7 +541,7 @@
             }
         ]
     },
-    "egon-bondy--invalidni-sourozenci": {
+    "i000029--egon-bondy--invalidni-sourozenci": {
         "title": "Invalidní sourozenci",
         "author": [
             "egon-bondy"
@@ -560,7 +560,7 @@
             }
         ]
     },
-    "pierce-brown--morning-star": {
+    "i000030--pierce-brown--morning-star": {
         "title": "Morning Star",
         "author": [
             "pierce-brown"
@@ -579,7 +579,7 @@
             }
         ]
     },
-    "josef-skvorecky--tankovy-prapor": {
+    "i000031--josef-skvorecky--tankovy-prapor": {
         "title": "Tankový prapor",
         "author": [
             "josef-skvorecky"
@@ -598,7 +598,7 @@
             }
         ]
     },
-    "bohumil-hrabal--pabitele": {
+    "i000032--bohumil-hrabal--pabitele": {
         "title": "Pábitelé",
         "author": [
             "bohumil-hrabal"
@@ -617,7 +617,7 @@
             }
         ]
     },
-    "pierce-brown--iron-gold": {
+    "i000033--pierce-brown--iron-gold": {
         "title": "Iron Gold",
         "author": [
             "pierce-brown"
@@ -636,7 +636,7 @@
             }
         ]
     },
-    "james-islington--the-will-of-the-many": {
+    "i000034--james-islington--the-will-of-the-many": {
         "title": "The Will of the Many",
         "author": [
             "james-islington"
@@ -655,7 +655,7 @@
             }
         ]
     },
-    "nina-spitalnikova--severka": {
+    "i000035--nina-spitalnikova--severka": {
         "title": "Severka",
         "author": [
             "nina-spitalnikova"
@@ -663,7 +663,7 @@
         "createdAt": "2025-03-02",
         "log": []
     },
-    "liu-cixin--the-three-body-problem": {
+    "i000036--liu-cixin--the-three-body-problem": {
         "title": "The Three Body Problem",
         "author": [
             "liu-cixin"
@@ -685,7 +685,7 @@
             }
         ]
     },
-    "suzanne-collins--sunrise-of-the-reaping": {
+    "i000037--suzanne-collins--sunrise-of-the-reaping": {
         "title": "Sunrise of the Reaping",
         "author": [
             "suzanne-collins"
@@ -704,7 +704,7 @@
             }
         ]
     },
-    "james-islington--the-strength-of-few": {
+    "i000038--james-islington--the-strength-of-few": {
         "title": "The Strength of Few",
         "author": [
             "james-islington"
@@ -727,7 +727,7 @@
             }
         ]
     },
-    "m-l-wang--blod-over-bright-haven": {
+    "i000039--m-l-wang--blod-over-bright-haven": {
         "title": "Blood Over Bright Haven",
         "author": [
             "m-l-wang"
@@ -746,7 +746,7 @@
             }
         ]
     },
-    "margaret-peterson-haddix--falling-out-of-time": {
+    "i000040--margaret-peterson-haddix--falling-out-of-time": {
         "title": "Falling Out of Time",
         "author": [
             "margaret-peterson-haddix"
@@ -768,7 +768,7 @@
             }
         ]
     },
-    "andy-weir--project-hail-mary": {
+    "i000041--andy-weir--project-hail-mary": {
         "title": "Project Hail Mary",
         "author": [
             "andy-weir"
@@ -787,7 +787,7 @@
             }
         ]
     },
-    "james-s-a-corey--leviathan-wakes": {
+    "i000042--james-s-a-corey--leviathan-wakes": {
         "title": "Leviathan Wakes",
         "author": [
             "james-s-a-corey"
@@ -809,7 +809,7 @@
             }
         ]
     },
-    "james-s-a-corey--the-butcher-of-anderson-station": {
+    "i000043--james-s-a-corey--the-butcher-of-anderson-station": {
         "title": "The Butcher of Anderson Station",
         "author": [
             "james-s-a-corey"
@@ -820,7 +820,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--calibans-war": {
+    "i000044--james-s-a-corey--calibans-war": {
         "title": "Caliban's War",
         "author": [
             "james-s-a-corey"
@@ -842,7 +842,7 @@
             }
         ]
     },
-    "james-s-a-corey--gods-of-risk": {
+    "i000045--james-s-a-corey--gods-of-risk": {
         "title": "Gods of Risk",
         "author": [
             "james-s-a-corey"
@@ -853,7 +853,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--drive": {
+    "i000046--james-s-a-corey--drive": {
         "title": "Drive",
         "author": [
             "james-s-a-corey"
@@ -864,7 +864,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--abaddons-gate": {
+    "i000047--james-s-a-corey--abaddons-gate": {
         "title": "Abaddon's Gate",
         "author": [
             "james-s-a-corey"
@@ -875,7 +875,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--the-chrun": {
+    "i000048--james-s-a-corey--the-chrun": {
         "title": "The Chrun",
         "author": [
             "james-s-a-corey"
@@ -886,7 +886,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--cibola-burn": {
+    "i000049--james-s-a-corey--cibola-burn": {
         "title": "Cibola Burn",
         "author": [
             "james-s-a-corey"
@@ -897,7 +897,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--nemesis-games": {
+    "i000050--james-s-a-corey--nemesis-games": {
         "title": "Nemesis Games",
         "author": [
             "james-s-a-corey"
@@ -908,7 +908,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--the-vital-abyss": {
+    "i000051--james-s-a-corey--the-vital-abyss": {
         "title": "The Vital Abyss",
         "author": [
             "james-s-a-corey"
@@ -919,7 +919,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--babylons-ashes": {
+    "i000052--james-s-a-corey--babylons-ashes": {
         "title": "Babylon's Ashes",
         "author": [
             "james-s-a-corey"
@@ -930,7 +930,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--strange-dogs": {
+    "i000053--james-s-a-corey--strange-dogs": {
         "title": "Strange Dogs",
         "author": [
             "james-s-a-corey"
@@ -941,7 +941,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--persepolis-rising": {
+    "i000054--james-s-a-corey--persepolis-rising": {
         "title": "Persepolis Rising",
         "author": [
             "james-s-a-corey"
@@ -952,7 +952,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--auberon": {
+    "i000055--james-s-a-corey--auberon": {
         "title": "Auberon",
         "author": [
             "james-s-a-corey"
@@ -963,7 +963,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--tiamats-wrath": {
+    "i000056--james-s-a-corey--tiamats-wrath": {
         "title": "Tiamat's Wrath",
         "author": [
             "james-s-a-corey"
@@ -974,7 +974,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--the-last-fligth-of-the-cassandra": {
+    "i000057--james-s-a-corey--the-last-fligth-of-the-cassandra": {
         "title": "The Last Flight of the Cassandra",
         "author": [
             "james-s-a-corey"
@@ -985,7 +985,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--leviathan-falls": {
+    "i000058--james-s-a-corey--leviathan-falls": {
         "title": "Leviathan Falls",
         "author": [
             "james-s-a-corey"
@@ -996,7 +996,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "james-s-a-corey--the-sins-of-our-fathers": {
+    "i000059--james-s-a-corey--the-sins-of-our-fathers": {
         "title": "The Sins of Our Fathers",
         "author": [
             "james-s-a-corey"
@@ -1007,7 +1007,7 @@
         "createdAt": "2025-05-13",
         "log": []
     },
-    "vojtech-pecka--tovarna-na-lzi": {
+    "i000060--vojtech-pecka--tovarna-na-lzi": {
         "title": "Továrna na lži",
         "author": [
             "vojtech-pecka"
@@ -1015,7 +1015,7 @@
         "createdAt": "2025-05-18",
         "log": []
     },
-    "liu-cixin--the-dark-forst": {
+    "i000061--liu-cixin--the-dark-forst": {
         "title": "The Dark Forest",
         "author": [
             "liu-cixin"
@@ -1037,7 +1037,7 @@
             }
         ]
     },
-    "liu-cixin--deaths-end": {
+    "i000062--liu-cixin--deaths-end": {
         "title": "Death's End",
         "author": [
             "liu-cixin"
@@ -1059,7 +1059,7 @@
             }
         ]
     },
-    "john-green--everything-is-tuberculosis": {
+    "i000063--john-green--everything-is-tuberculosis": {
         "title": "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection",
         "author": [
             "john-green"
@@ -1067,7 +1067,7 @@
         "createdAt": "2025-11-17",
         "log": []
     },
-    "andy-weir--the-martian": {
+    "i000064--andy-weir--the-martian": {
         "title": "The Martian",
         "author": [
             "andy-weir"
@@ -1075,7 +1075,7 @@
         "createdAt": "2025-11-17",
         "log": []
     },
-    "orson-scott-card--earth-unaware": {
+    "i000065--orson-scott-card--earth-unaware": {
         "title": "Earth Unaware",
         "author": [
             "orson-scott-card",
@@ -1087,7 +1087,7 @@
         "createdAt": "2025-11-17",
         "log": []
     },
-    "taylor-jenkins-reid--atmosphere": {
+    "i000066--taylor-jenkins-reid--atmosphere": {
         "title": "Atmosphere",
         "author": [
             "taylor-jenkins-reid"
@@ -1107,7 +1107,7 @@
             }
         ]
     },
-    "dennis-e-taylor--we-are-legion": {
+    "i000067--dennis-e-taylor--we-are-legion": {
         "title": "We Are Legion ",
         "author": [
             "dennis-e-taylor"
@@ -1118,7 +1118,7 @@
         "createdAt": "2025-11-17",
         "log": []
     },
-    "isaac-asimov--foundation": {
+    "i000068--isaac-asimov--foundation": {
         "title": "Foundation",
         "author": [
             "isaac-asimov"
@@ -1141,7 +1141,7 @@
             }
         ]
     },
-    "isaac-asimov--foundation-and-empire": {
+    "i000069--isaac-asimov--foundation-and-empire": {
         "title": "Foundation and Empire",
         "author": [
             "isaac-asimov"
@@ -1164,7 +1164,7 @@
             }
         ]
     },
-    "isaac-asimov--second-foundation": {
+    "i000070--isaac-asimov--second-foundation": {
         "title": "Second Foundation",
         "author": [
             "isaac-asimov"
@@ -1187,7 +1187,7 @@
             }
         ]
     },
-    "isaac-asimov--foundations-edge": {
+    "i000071--isaac-asimov--foundations-edge": {
         "title": "Foundation's Edge",
         "author": [
             "isaac-asimov"
@@ -1210,7 +1210,7 @@
             }
         ]
     },
-    "isaac-asimov--foundation-and-earth": {
+    "i000072--isaac-asimov--foundation-and-earth": {
         "title": "Foundation and Earth",
         "author": [
             "isaac-asimov"
@@ -1233,7 +1233,7 @@
             }
         ]
     },
-    "isaac-asimov--prelude-to-foundation": {
+    "i000073--isaac-asimov--prelude-to-foundation": {
         "title": "Prelude to Foundation",
         "author": [
             "isaac-asimov"
@@ -1256,7 +1256,7 @@
             }
         ]
     },
-    "isaac-asimov--forward-the-foundation": {
+    "i000074--isaac-asimov--forward-the-foundation": {
         "title": "Forward the Foundation",
         "author": [
             "isaac-asimov"
@@ -1279,7 +1279,7 @@
             }
         ]
     },
-    "blake-crouch--dark-matter": {
+    "i000075--blake-crouch--dark-matter": {
         "title": "Dark Matter",
         "author": [
             "blake-crouch"
@@ -1287,7 +1287,7 @@
         "createdAt": "2025-11-17",
         "log": []
     },
-    "dan-brown--digital-fortress": {
+    "i000076--dan-brown--digital-fortress": {
         "title": "Digital Fortress",
         "author": [
             "dan-brown"
@@ -1307,7 +1307,7 @@
             }
         ]
     },
-    "dan-brown--angels-demons": {
+    "i000077--dan-brown--angels-demons": {
         "title": "Angels & Demons",
         "author": [
             "dan-brown"
@@ -1330,7 +1330,7 @@
             }
         ]
     },
-    "dan-brown--the-da-vinci-code": {
+    "i000078--dan-brown--the-da-vinci-code": {
         "title": "The Da Vinci Code",
         "author": [
             "dan-brown"
@@ -1380,10 +1380,28 @@
                 "at": "2026-12-03T20:00:00",
                 "readingTime": 394,
                 "state": 0.577
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-04T23:30:00Z",
+                "readingTime": 456,
+                "state": 0.6707
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-04T22:00:00Z",
+                "readingTime": 519,
+                "state": 0.7657
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-04T17:00:00Z",
+                "readingTime": 628,
+                "state": 0.9331
             }
         ]
     },
-    "dan-brown--the-lost-symbol": {
+    "i000079--dan-brown--the-lost-symbol": {
         "title": "The Lost Symbol",
         "author": [
             "dan-brown"
@@ -1394,7 +1412,7 @@
         "createdAt": "2026-04-13",
         "log": []
     },
-    "dan-brown--inferno": {
+    "i000080--dan-brown--inferno": {
         "title": "Inferno",
         "author": [
             "dan-brown"
@@ -1405,7 +1423,7 @@
         "createdAt": "2026-04-13",
         "log": []
     },
-    "dan-brown--origin": {
+    "i000081--dan-brown--origin": {
         "title": "Origin",
         "author": [
             "dan-brown"
@@ -1416,7 +1434,7 @@
         "createdAt": "2026-04-13",
         "log": []
     },
-    "dan-brown--the-secret-of-secrets": {
+    "i000082--dan-brown--the-secret-of-secrets": {
         "title": "The Secret of Secrets",
         "author": [
             "dan-brown"
@@ -1427,7 +1445,7 @@
         "createdAt": "2026-04-13",
         "log": []
     },
-    "timothy-snyder--on-tyrany": {
+    "i000083--timothy-snyder--on-tyrany": {
         "title": "On Tyranny",
         "author": [
             "timothy-snyder"
@@ -1435,7 +1453,7 @@
         "createdAt": "2026-04-13",
         "log": []
     },
-    "alena-mornstajnova--listopad": {
+    "i000084--alena-mornstajnova--listopad": {
         "title": "Listopád",
         "author": [
             "alena-mornstajnova"
@@ -1455,7 +1473,7 @@
             }
         ]
     },
-    "blake-crouch--recursion": {
+    "i000085--blake-crouch--recursion": {
         "title": "Recursion",
         "author": [
             "blake-crouch"
@@ -1463,7 +1481,7 @@
         "createdAt": "2026-11-09",
         "log": []
     },
-    "blake-crouch--upgrade": {
+    "i000086--blake-crouch--upgrade": {
         "title": "Upgrade",
         "author": [
             "blake-crouch"
@@ -1471,7 +1489,7 @@
         "createdAt": "2026-11-09",
         "log": []
     },
-    "james-dashner--the-maze-runner": {
+    "i000087--james-dashner--the-maze-runner": {
         "title": "The Maze Runner",
         "author": [
             "james-dashner"
@@ -1482,7 +1500,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-scorch-trials": {
+    "i000088--james-dashner--the-scorch-trials": {
         "title": "The Scorch Trials",
         "author": [
             "james-dashner"
@@ -1493,7 +1511,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-death-cure": {
+    "i000089--james-dashner--the-death-cure": {
         "title": "The Death Cure",
         "author": [
             "james-dashner"
@@ -1504,7 +1522,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-kill-order": {
+    "i000090--james-dashner--the-kill-order": {
         "title": "The Kill Order",
         "author": [
             "james-dashner"
@@ -1515,7 +1533,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-fever-code": {
+    "i000091--james-dashner--the-fever-code": {
         "title": "The Fever Code",
         "author": [
             "james-dashner"
@@ -1526,7 +1544,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-maze-cutter": {
+    "i000092--james-dashner--the-maze-cutter": {
         "title": "The Maze Cutter",
         "author": [
             "james-dashner"
@@ -1537,7 +1555,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-godhead-complex": {
+    "i000093--james-dashner--the-godhead-complex": {
         "title": "The Godhead Complex",
         "author": [
             "james-dashner"
@@ -1548,7 +1566,7 @@
         "createdAt": "2026-11-14",
         "log": []
     },
-    "james-dashner--the-infinite-glade": {
+    "i000094--james-dashner--the-infinite-glade": {
         "title": "The Infinite Glade",
         "author": [
             "james-dashner"
@@ -1557,6 +1575,70 @@
             "james-dashner--the-maze-runner"
         ],
         "createdAt": "2026-11-14",
+        "log": []
+    },
+    "i000095--philip-kindred-dick--do-androids-dream-of-electric-sheep": {
+        "title": "Do Androids Dream of Electric Sheep?",
+        "author": [
+            "philip-kindred-dick"
+        ],
+        "series": [
+            "philip-kindred-dick--blade-runner"
+        ],
+        "createdAt": "2026-12-05T08:30:00",
+        "haveCopy": false,
+        "log": []
+    },
+    "i000096--liu-cixin--toulava-zeme": {
+        "title": "Toulavá Země",
+        "author": [
+            "liu-cixin"
+        ],
+        "series": [],
+        "createdAt": "2026-12-06T17:37:00Z",
+        "haveCopy": true,
+        "log": [
+            {
+                "type": "gainedCopy",
+                "at": "2026-12-06T17:38:00Z",
+                "language": "cs"
+            }
+        ]
+    },
+    "i000097--hugh-howey--wool": {
+        "title": "Wool",
+        "author": [
+            "hugh-howey"
+        ],
+        "series": [
+            "hugh-howey--silo"
+        ],
+        "createdAt": "2026-12-06T19:15:00Z",
+        "haveCopy": false,
+        "log": []
+    },
+    "i000098--hugh-howey--shift": {
+        "title": "Shift",
+        "author": [
+            "hugh-howey"
+        ],
+        "series": [
+            "hugh-howey--silo"
+        ],
+        "createdAt": "2026-12-06T19:15:00Z",
+        "haveCopy": false,
+        "log": []
+    },
+    "i000099--hugh-howey--dust": {
+        "title": "Dust",
+        "author": [
+            "hugh-howey"
+        ],
+        "series": [
+            "hugh-howey--silo"
+        ],
+        "createdAt": "2026-12-06T19:15:00Z",
+        "haveCopy": false,
         "log": []
     }
 }

@@ -1,7 +1,5 @@
 # TODOs
 
-## Udělat
-
 - [ ] Výběr jazyka
   - [x] Povolit pouze existující překlady
   - [ ] Lepší výběr
@@ -17,12 +15,9 @@
   - [ ] Tabulkový režim
   - [ ] Udělat skript, který mi z čtečky stáhne data o stavu knížek
     - [ ] Potřeba vytvořit vztah mezi knihou a čtenou knihou
-
-## Hotovo
-
-- [x] README
-- [x] RSS feeds
-  - [x] blog
-  - [x] notes
-  - [x] ideas
-- [x] sitemap
+  - [ ] Zobrazit graf progresu knihy
+  - [ ] Přidat navigace (čtu, přečetl jsem, chci číst, přestal jsem číst)
+  - [ ] Přidat odkaz na knihovnu do menu a jinám
+  - [ ] Umožnit stáhnout data
+  - [ ] Přidat možnost poznámky k záznamu a knize
+  - [ ] Heatmap četby?

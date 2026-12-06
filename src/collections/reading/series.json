@@ -6,6 +6,9 @@
     "dennis-e-taylor--bobiverse": {
         "name": "Bobiverse"
     },
+    "hugh-howey--silo": {
+        "name": "Silo"
+    },
     "isaac-asimov--foundation": {
         "name": "Foundation"
     },
@@ -26,5 +29,8 @@
     },
     "orson-scott-card--enders-game": {
         "name": "Ender's game"
+    },
+    "philip-kindred-dick--blade-runner": {
+        "name": "Blade Runner"
     }
 }
