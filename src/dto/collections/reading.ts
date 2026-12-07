@@ -46,7 +46,7 @@ export const BookLogEntryProgress = z.object({
         description: 'Date (optionally with time) at which the event occurred',
         examples: ['2026-11-30', '2026-11-30T19:14:14']
     }),
-    readingTime: z.number().min(0).meta({
+    readingTime: z.number().min(0).optional().meta({
         description: 'Number of minutes spent reading the book so far',
         examples: [10, 436]
     }),

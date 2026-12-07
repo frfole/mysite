@@ -1389,15 +1389,21 @@
             },
             {
                 "type": "progress",
-                "at": "2026-12-04T22:00:00Z",
+                "at": "2026-12-05T22:00:00Z",
                 "readingTime": 519,
                 "state": 0.7657
             },
             {
                 "type": "progress",
-                "at": "2026-12-04T17:00:00Z",
+                "at": "2026-12-06T17:00:00Z",
                 "readingTime": 628,
                 "state": 0.9331
+            },
+            {
+                "type": "finishReading",
+                "at": "2026-12-06T22:00:00Z",
+                "readingTime": 646,
+                "rating": 0.7
             }
         ]
     },
@@ -1602,6 +1608,16 @@
                 "type": "gainedCopy",
                 "at": "2026-12-06T17:38:00Z",
                 "language": "cs"
+            },
+            {
+                "type": "startReading",
+                "at": "2026-12-06T22:00:00Z",
+                "language": "cs"
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-06T22:20:00Z",
+                "state": 0.0471
             }
         ]
     },
