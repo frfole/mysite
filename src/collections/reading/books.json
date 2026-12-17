@@ -1618,6 +1618,16 @@
                 "type": "progress",
                 "at": "2026-12-06T22:20:00Z",
                 "state": 0.0471
+            },
+            {
+                "type": "progress",
+                "at": "2026-12-11T16:30:00Z",
+                "state": 0.5341
+            },
+            {
+                "type": "finishReading",
+                "at": "2026-12-17T15:20:00Z",
+                "rating": 0.7
             }
         ]
     },

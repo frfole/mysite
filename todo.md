@@ -21,3 +21,5 @@
   - [ ] Umožnit stáhnout data
   - [ ] Přidat možnost poznámky k záznamu a knize
   - [ ] Heatmap četby?
+  - [ ] Statistiky
+    - [ ] Počet přečtených knih za rok

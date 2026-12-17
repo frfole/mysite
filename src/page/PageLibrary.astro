@@ -8,6 +8,10 @@ import BookCard from '@/components/reading/BookCard.astro';
 const t = useTranslations(getLangFromUrl(Astro.url));
 const books = (await getCollection('readingBooks'))
     .sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf());
+const currentlyReading = books.filter(book => getBookStatus(book.data).status === BookStatus.READING);
+const haveRead = books.filter(book => getBookStatus(book.data).status === BookStatus.READ);
+const wantToRead = books.filter(book => getBookStatus(book.data).status === BookStatus.NOT_READ);
+const stoppedReading = books.filter(book => getBookStatus(book.data).status === BookStatus.STOPPED_READING);
 ---
 <style>
     .list {
@@ -28,45 +32,41 @@ const books = (await getCollection('readingBooks'))
     <main>
         <h1 id="h-title">{t('page.library.title')}</h1>
         <h2>{t('reading.currentlyReading')}</h2>
-        <ul class="list">
-            {books.filter(book => getBookStatus(book.data).status === BookStatus.READING)
-                .map(book => (
+        {currentlyReading.length > 0 &&
+            <ul class="list">
+                {currentlyReading.map(book => (
                     <li><BookCard book={book.data}/></li>
-                ))
-            }
+                ))}
+            </ul>
+        }
+        {currentlyReading.length <= 0 && <>
+            {t('reading.currentlyNotReadingAnything')}
+        </>}
+
+        <h2>{t('reading.haveRead')} ({haveRead.length})</h2>
+        <ul class="list">
+            {haveRead.sort((a, b) => {
+                // Sort by last read date
+                const aDate = a.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? a.data.createdAt;
+                const bDate = b.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? b.data.createdAt;
+                return bDate.valueOf() - aDate.valueOf();
+            }).map(book => (
+                <li><BookCard book={book.data}/></li>
+            ))}
         </ul>
 
-        <h2>{t('reading.haveRead')} ({books.filter(book => getBookStatus(book.data).status === BookStatus.READ).length})</h2>
+        <h2>{t('reading.wantToRead')} ({wantToRead.length})</h2>
         <ul class="list">
-            {books.filter(book => getBookStatus(book.data).status === BookStatus.READ)
-                .sort((a, b) => {
-                    // Sort by last read date
-            const aDate = a.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? a.data.createdAt;
-                    const bDate = b.data.log.findLast(e => e.type === BookLogEntryType.FINISH_READING)?.at ?? b.data.createdAt;
-                    return bDate.valueOf() - aDate.valueOf();
-                })
-                .map(book => (
-                    <li><BookCard book={book.data}/></li>
-                ))
-            }
-        </ul>
-
-        <h2>{t('reading.wantToRead')} ({books.filter(book => getBookStatus(book.data).status === BookStatus.NOT_READ).length})</h2>
-        <ul class="list">
-            {books.filter(book => getBookStatus(book.data).status === BookStatus.NOT_READ)
-                .map(book => (
-                    <li><BookCard book={book.data}/></li>
-                ))
-            }
+            {wantToRead.map(book => (
+                <li><BookCard book={book.data}/></li>
+            ))}
         </ul>
 
         <h2>{t('reading.beganToReadButStopped')}</h2>
         <ul class="list">
-            {books.filter(book => getBookStatus(book.data).status === BookStatus.STOPPED_READING)
-                .map(book => (
-                    <li><BookCard book={book.data}/></li>
-                ))
-            }
+            {stoppedReading.map(book => (
+                <li><BookCard book={book.data}/></li>
+            ))}
         </ul>
     </main>
 </MainLayout>
