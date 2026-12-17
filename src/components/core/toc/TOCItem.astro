@@ -1,0 +1,21 @@
+---
+import type {Nav, NavItem} from "@/dto/core/nav.ts";
+export interface Props {
+    toc: Nav<string, Record<string, NavItem<string>>>
+    item: NavItem<string> & { id: string }
+}
+
+const toc = Astro.props.toc;
+const item = Astro.props.item;
+const children = Object.entries(toc.nav)
+    .filter(([, potentialChild]) => potentialChild.parent === item.id);
+---
+<li>
+    <a href={`#${item.id}`}>{item.label}</a>
+    {children.length > 0 && <ul>
+        {children.map(([id, item]) => <Astro.self toc={toc} item={{
+            id: id,
+            ...item
+        }}></Astro.self>)}
+    </ul>}
+</li>

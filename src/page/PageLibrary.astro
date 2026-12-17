@@ -4,6 +4,7 @@ import {getLangFromUrl, useTranslations} from '@/i18n/utils.ts';
 import { getCollection } from 'astro:content';
 import {BookLogEntryType, BookStatus, getBookStatus} from '@/dto/collections/reading.ts';
 import BookCard from '@/components/reading/BookCard.astro';
+import {makeNav} from '@/dto/core/nav.ts';
 
 const t = useTranslations(getLangFromUrl(Astro.url));
 const books = (await getCollection('readingBooks'))
@@ -12,6 +13,22 @@ const currentlyReading = books.filter(book => getBookStatus(book.data).status ==
 const haveRead = books.filter(book => getBookStatus(book.data).status === BookStatus.READ);
 const wantToRead = books.filter(book => getBookStatus(book.data).status === BookStatus.NOT_READ);
 const stoppedReading = books.filter(book => getBookStatus(book.data).status === BookStatus.STOPPED_READING);
+
+const toc = makeNav({
+    'currently-reading': {
+        label: t('reading.currentlyReading'),
+    },
+    'have-read': {
+        label: t('reading.haveRead')
+    },
+    'want-to-read': {
+        label: t('reading.wantToRead')
+    },
+    'stopped-reading': {
+        label: t('reading.beganToReadButStopped')
+    }
+});
+
 ---
 <style>
     .list {
@@ -28,10 +45,10 @@ const stoppedReading = books.filter(book => getBookStatus(book.data).status === 
         background: white;
     }
 </style>
-<MainLayout titleSuffix={t('page.library.title')}>
+<MainLayout titleSuffix={t('page.library.title')} toc={toc}>
     <main>
         <h1 id="h-title">{t('page.library.title')}</h1>
-        <h2>{t('reading.currentlyReading')}</h2>
+        <h2 id={toc.t('currently-reading')}>{t('reading.currentlyReading')}</h2>
         {currentlyReading.length > 0 &&
             <ul class="list">
                 {currentlyReading.map(book => (
@@ -43,7 +60,7 @@ const stoppedReading = books.filter(book => getBookStatus(book.data).status === 
             {t('reading.currentlyNotReadingAnything')}
         </>}
 
-        <h2>{t('reading.haveRead')} ({haveRead.length})</h2>
+        <h2 id={toc.t('have-read')}>{t('reading.haveRead')} ({haveRead.length})</h2>
         <ul class="list">
             {haveRead.sort((a, b) => {
                 // Sort by last read date
@@ -55,14 +72,14 @@ const stoppedReading = books.filter(book => getBookStatus(book.data).status === 
             ))}
         </ul>
 
-        <h2>{t('reading.wantToRead')} ({wantToRead.length})</h2>
+        <h2 id={toc.t('want-to-read')}>{t('reading.wantToRead')} ({wantToRead.length})</h2>
         <ul class="list">
             {wantToRead.map(book => (
                 <li><BookCard book={book.data}/></li>
             ))}
         </ul>
 
-        <h2>{t('reading.beganToReadButStopped')}</h2>
+        <h2 id={toc.t('stopped-reading')}>{t('reading.beganToReadButStopped')}</h2>
         <ul class="list">
             {stoppedReading.map(book => (
                 <li><BookCard book={book.data}/></li>

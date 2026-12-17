@@ -1,0 +1,18 @@
+---
+import type {Nav, NavItem} from "@/dto/core/nav.ts";
+import TOCItem from "@/components/core/toc/TOCItem.astro";
+
+export interface Props {
+    toc: Nav<string, Record<string, NavItem<string>>>
+}
+
+const toc = Astro.props.toc;
+---
+<ul>
+    {Object.entries(toc.nav)
+        .filter(([, item]) => item.parent == null)
+        .map(([id, item]) => <TOCItem toc={toc} item={{
+            id: id,
+            ...item
+        }}></TOCItem>)}
+</ul>

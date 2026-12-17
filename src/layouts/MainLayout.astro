@@ -2,13 +2,17 @@
 import Head from "@/components/meta/Head.astro";
 import LanguagePicker from "@/components/core/LanguagePicker.astro";
 import type {Language} from "@/dto/core/language.ts";
-import {getLangFromUrl} from "@/i18n/utils.ts";
+import {getLangFromUrl, useTranslations} from "@/i18n/utils.ts";
+import {getRelativeLocaleUrl} from "astro:i18n";
+import {makeNav, type Nav, type NavItem} from "@/dto/core/nav.ts";
+import TableOfContent from "@/components/core/toc/TableOfContent.astro";
 
 export interface Props {
     lang?: Language
     title?: string
     titleSuffix?: string
     contentWidth?: string
+    toc?: Nav<string, Record<string, NavItem<string>>>
 }
 
 const {
@@ -16,6 +20,8 @@ const {
     title = Astro.props.titleSuffix ? `Štěpán Fröde - ${Astro.props.titleSuffix}` : 'Štěpán Fröde',
     contentWidth = '50em'
 } = Astro.props;
+const t = useTranslations(lang);
+const toc = Astro.props.toc ?? makeNav({});
 ---
 <style define:vars={{contentWidth}}>
     body {
@@ -33,9 +39,11 @@ const {
         }
         & header {
             display: flex;
+            flex-wrap: wrap;
             & nav {
                 border: 1px solid black;
                 display: flex;
+                flex-wrap: wrap;
                 & > div {
                     border-right: 1px solid black;
                     padding: 10px;
@@ -67,6 +75,15 @@ const {
             }
         }
     }
+
+    .toc {
+        position: fixed;
+        top: 0;
+        left: 0;
+        @media (max-width: 1300px) {
+            display: none;
+        }
+    }
 </style>
 
 <html lang={lang}>
@@ -81,10 +98,11 @@ const {
         <div class="header">
             <header>
                 <nav>
-                    <div><a href="/">Home</a></div>
-                    <div><a href="/blog">Blog</a></div>
-                    <div><a href="/notes">Notes</a></div>
-                    <div><a href="/ideas">Ideas</a></div>
+                    <div><a href={getRelativeLocaleUrl(lang, '/')}>{t('nav.home')}</a></div>
+                    <div><a href={getRelativeLocaleUrl(lang, '/blog')}>{t('nav.blog')}</a></div>
+                    <div><a href={getRelativeLocaleUrl(lang, '/notes')}>{t('nav.notes')}</a></div>
+                    <div><a href={getRelativeLocaleUrl(lang, '/ideas')}>{t('nav.ideas')}</a></div>
+                    <div><a href={getRelativeLocaleUrl(lang, '/library')}>{t('nav.library')}</a></div>
                 </nav>
                 <LanguagePicker class="languagePicker"/>
             </header>
@@ -100,6 +118,9 @@ const {
                     <div><a href="/rss">RSS feeds</a></div>
                 </nav>
             </footer>
+        </div>
+        <div class="toc">
+            <TableOfContent toc={toc}/>
         </div>
     </div>
 </body>
