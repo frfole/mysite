@@ -23,14 +23,12 @@ const {
 const t = useTranslations(lang);
 const toc = Astro.props.toc ?? makeNav({});
 ---
-<style define:vars={{contentWidth}}>
+<style define:vars={{
+    contentWidth,
+    sidebarWidth: Object.values(toc.nav).length === 0 ? 0 : '20em'
+}}>
     body {
         margin: 0;
-
-        & > div {
-            margin: 0 auto;
-            max-width: var(--contentWidth);
-        }
     }
 
     .header {
@@ -76,13 +74,24 @@ const toc = Astro.props.toc ?? makeNav({});
         }
     }
 
-    .toc {
+    .body {
+        margin: 0 auto;
+        max-width: var(--contentWidth);
+    }
+
+    body.sidebar-visible .body-wrapper {
+        margin-left: var(--sidebarWidth);
+    }
+
+    body.sidebar-visible .sidebar {
+        display: block;
         position: fixed;
         top: 0;
         left: 0;
-        @media (max-width: 1300px) {
-            display: none;
-        }
+        width: var(--sidebarWidth);
+    }
+    .sidebar {
+        display: none;
     }
 </style>
 
@@ -94,33 +103,42 @@ const toc = Astro.props.toc ?? makeNav({});
     <slot name="head" slot="head"/>
 </head>
 <body>
+    <script>
+        // Hide sidebar on small devices
+        const sidebar = (document.body.clientWidth >= 1080) ? 'visible' : 'hidden';
+        document.body.classList.toggle('sidebar-visible', sidebar === 'visible');
+    </script>
     <div>
-        <div class="header">
-            <header>
-                <nav>
-                    <div><a href={getRelativeLocaleUrl(lang, '/')}>{t('nav.home')}</a></div>
-                    <div><a href={getRelativeLocaleUrl(lang, '/blog')}>{t('nav.blog')}</a></div>
-                    <div><a href={getRelativeLocaleUrl(lang, '/notes')}>{t('nav.notes')}</a></div>
-                    <div><a href={getRelativeLocaleUrl(lang, '/ideas')}>{t('nav.ideas')}</a></div>
-                    <div><a href={getRelativeLocaleUrl(lang, '/library')}>{t('nav.library')}</a></div>
-                </nav>
-                <LanguagePicker class="languagePicker"/>
-            </header>
-        </div>
-        <div class="content">
-            <slot/>
-        </div>
-        <div class="footer">
-            <footer>
-                <nav>
-                    <div><a href="https://matrix.to/#/@frfole:matrix.org">Matrix</a></div>
-                    <div><a href="https://github.com/frfole">GitHub</a></div>
-                    <div><a href="/rss">RSS feeds</a></div>
-                </nav>
-            </footer>
-        </div>
-        <div class="toc">
+        <div class="sidebar">
             <TableOfContent toc={toc}/>
+        </div>
+        <div class="body-wrapper">
+            <div class="body">
+                <div class="header">
+                    <header>
+                        <nav>
+                            <div><a href={getRelativeLocaleUrl(lang, '/')}>{t('nav.home')}</a></div>
+                            <div><a href={getRelativeLocaleUrl(lang, '/blog')}>{t('nav.blog')}</a></div>
+                            <div><a href={getRelativeLocaleUrl(lang, '/notes')}>{t('nav.notes')}</a></div>
+                            <div><a href={getRelativeLocaleUrl(lang, '/ideas')}>{t('nav.ideas')}</a></div>
+                            <div><a href={getRelativeLocaleUrl(lang, '/library')}>{t('nav.library')}</a></div>
+                        </nav>
+                        <LanguagePicker class="languagePicker"/>
+                    </header>
+                </div>
+                <div class="content">
+                    <slot/>
+                </div>
+                <div class="footer">
+                    <footer>
+                        <nav>
+                            <div><a href="https://matrix.to/#/@frfole:matrix.org">Matrix</a></div>
+                            <div><a href="https://github.com/frfole">GitHub</a></div>
+                            <div><a href="/rss">RSS feeds</a></div>
+                        </nav>
+                    </footer>
+                </div>
+            </div>
         </div>
     </div>
 </body>
