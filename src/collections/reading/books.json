@@ -1451,6 +1451,12 @@
                 "at": "2026-12-23T22:00:00Z",
                 "readingTime": 501,
                 "state": 0.7160
+            },
+            {
+                "type": "finishReading",
+                "at": "2026-12-24T23:10:00Z",
+                "readingTime": 691,
+                "rating": 0.5
             }
         ]
     },
@@ -1702,5 +1708,39 @@
         "createdAt": "2026-12-06T19:15:00Z",
         "haveCopy": false,
         "log": []
+    },
+    "i000100--rebecca-yarros--fourth-wing": {
+        "title": "Fourth Wing",
+        "author": [
+            "rebecca-yarros"
+        ],
+        "series": [
+            "rebecca-yarros--empyrean"
+        ],
+        "createdAt": "2026-12-24T20:30:00Z",
+        "haveCopy": true,
+        "log": [
+            {
+                "type": "gainedCopy",
+                "at": "2026-12-24T20:30:00Z",
+                "language": "en"
+            }
+        ]
+    },
+    "i000101--jpk-jk--rewired-the-post-cyberpunk-anthology": {
+        "title": "Singularity",
+        "author": [
+            "james-patrick-kelly",
+            "john-kessel"
+        ],
+        "createdAt": "2026-12-24T20:30:00Z",
+        "haveCopy": true,
+        "log": [
+            {
+                "type": "gainedCopy",
+                "at": "2026-12-24T20:30:00Z",
+                "language": "cs"
+            }
+        ]
     }
 }

@@ -16,10 +16,11 @@
   - [ ] Udělat skript, který mi z čtečky stáhne data o stavu knížek
     - [ ] Potřeba vytvořit vztah mezi knihou a čtenou knihou
   - [ ] Zobrazit graf progresu knihy
-  - [ ] Přidat navigace (čtu, přečetl jsem, chci číst, přestal jsem číst)
-  - [ ] Přidat odkaz na knihovnu do menu a jinám
+  - [x] Přidat navigace (čtu, přečetl jsem, chci číst, přestal jsem číst)
+  - [x] Přidat odkaz na knihovnu do menu a jinám
   - [ ] Umožnit stáhnout data
   - [ ] Přidat možnost poznámky k záznamu a knize
   - [ ] Heatmap četby?
   - [ ] Statistiky
     - [ ] Počet přečtených knih za rok
+  - [ ] Přidat altTitle(s)
